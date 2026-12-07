@@ -1,0 +1,264 @@
+{
+ "about": "Each weapon's chain, from chemical to finished round. A step lists every plant named for it in the public record; a step with one producing plant is a single point of failure. Evidence: c = Pentagon contract actions (computed from USAspending), s = first-tier subcontract reports (computed from USAspending subawards), p = a public document.",
+ "sources": {
+  "slide": ["https://ndia.dtic.mil/wp-content/uploads/2024/mes/Armer_Dougherty.pdf", "Army 155mm supplier slides, JPEO Armaments & Ammunition, 2024 (cleared for public release)"],
+  "insidedef": ["https://insidedefense.com/share/225757", "Inside Defense on the Army's Sept 2025 report to Congress on foreign-sourced energetics"],
+  "tnt_army": ["https://www.army.mil/article/281247/u_s_army_awards_contract_for_domestic_tnt_production", "Army, Nov 2024: TNT supply entirely overseas; first US TNT since 1986 planned"],
+  "tnt_ky": ["https://spectrumnews1.com/ky/louisville/news/2026/10/05/tnt-factory-in-graham", "Spectrum News, Oct 2026: Graham TNT plant to produce from early 2029"],
+  "nitrochem": ["https://www.pap.pl/en/news/us-military-signs-tnt-supply-contract-polish-company", "PAP: Nitro-Chem to supply 18,000 t of TNT to the US military, 2027–29"],
+  "alz": ["https://www.alzchem.com/en/company/news/new-location-usa/", "Alzchem: nitroguanidine plant in Berkeley County, SC, operating 2029"],
+  "holston": ["https://www.intellinews.com/us-running-out-of-explosives-due-to-tennessee-plant-bottleneck-430363/", "Mar 2026: Holston is the single US plant for RDX and HMX"],
+  "tatb": ["https://www.gao.gov/products/GAO-25-107016", "GAO-25-107016: Holston supplies explosives to NNSA"],
+  "nc": ["https://dsm.forecastinternational.com/2026/06/24/the-energetics-bottleneck-threatening-u-s-munitions-production/", "Forecast International, Jun 2026: Radford is the only US nitrocellulose producer"],
+  "srm": ["https://breakingdefense.com/2026/01/with-the-boom-for-solid-rocket-motors-for-missiles-a-perilous-crunch-in-the-supply-chain/", "Breaking Defense, Jan 2026: AMPAC is the only US ammonium perchlorate source, a 'single point of failure'; HTPB second source stalled"],
+  "htpb_sam": ["https://sam.gov/opp/88f93c88b87e4928b2da52fded8e7e19/view", "SAM.gov notice: HTPB manufacture is sole source"],
+  "htpb_dsiac": ["https://dsiac.dtic.mil/articles/historical-overview-of-htpb-the-militarys-preferred-solid-propellant-binder-for-a-half-century", "DSIAC (2019): Cray Valley's HTPB is the only qualified grade in DoD use"],
+  "goex": ["https://dsiac.dtic.mil/articles/defense-department-invests-to-re-establish-domestic-production-of-critical-propellant/", "DoD: GOEX is the only American source of black powder"],
+  "dp_un": ["https://assets.publishing.service.gov.uk/media/626a613b8fa8f57a3eca5cef/Dechlorane_Plus_draft_risk_management_evaluation.pdf", "UN Stockholm Convention review: Dechlorane Plus now assumed made only by Jiangsu Anpon, Huai'an, China; US output at Niagara Falls ended"],
+  "stmarks": ["https://www.gunsandammo.com/editorial/ball-powder-st-marks-powder/462658", "St. Marks makes nearly all US military small-arms propellant"],
+  "primers": ["https://www.army.mil/article/296514", "Army: initiation and ignition materials come from single-source suppliers"],
+  "camden": ["https://lockheedmartin.com/en-us/who-we-are/business-areas/missiles-and-fire-control/camden.html", "Lockheed: Camden builds and final-assembles GMLRS, ATACMS and PAC-3"],
+  "camden_pac3": ["https://lockheedmartin.com/en-us/news/features/2025/lockheed-martins-pac-3mse-achieves-record-production-year.html", "Lockheed: PAC-3 MSE all-up rounds are built at Camden"],
+  "avio": ["https://breakingdefense.com/2026/10/avio-lockheed-sign-agreement-for-solid-rocket-motor-production/", "Avio USA motor plant at Hurt, VA for GMLRS and PrSM, production 2029"],
+  "gd_srm": ["https://news.lockheedmartin.com/2024-08-13-lockheed-martin-and-general-dynamics-announce-solid-rocket-motor-strategic-teaming-agreement", "Lockheed and GD-OTS teaming for a second GMLRS motor source at Camden"],
+  "pac3_ng": ["https://thedefensepost.com/2026/11/19/northrop-pac3-interceptor-components/", "Northrop Grumman becomes second PAC-3 MSE motor supplier, $1.6bn order"],
+  "pac3_bd": ["https://breakingdefense.com/2026/08/northrop-gets-3b-framework-deal-to-increase-motor-production-for-pac-3-thaad/", "L3Harris is today the sole maker of PAC-3 motors; Northrop's Allegany plant is standing up a second line (Aug 2026)"],
+  "sm_rmif": ["https://www.militaryaerospace.com/test/article/16719842/raytheon-opens-standard-missile-factory-for-final-assembly-testing-of-sm-3-sm-6", "Raytheon's Redstone Arsenal factory does final assembly and test of SM-3 and SM-6 (opened 2012)"],
+  "pac3_l3": ["https://www.defensenews.com/industry/2026/09/14/l3harris-gets-47-billion-deal-to-help-boost-patriot-interceptor-production/", "L3Harris (Aerojet) $4.7bn for PAC-3 MSE motors"],
+  "gmlrs_wh": ["https://www.gd-ots.com/wp-content/uploads/2021/08/GMLRS-Unitary-Warhead-202007.pdf", "GD-OTS: GMLRS unitary warhead, PBXN-109 fill"],
+  "sm_l3": ["https://arsuppliernet.l3harris.com/defense/tactical-missiles/standard-missile-mk104-mk72", "L3Harris makes the Standard Missile Mk 72 booster and Mk 104 motor"],
+  "sm_2nd": ["https://breakingdefense.com/2025/04/raytheon-awards-northrop-nammo-solid-rocket-motor-development-contracts/", "Raytheon funds Northrop and Nammo to qualify second Standard Missile motors"],
+  "sm_lead": ["https://www.navalnews.com/naval-news/2025/08/u-s-navy-taps-raytheon-to-automate-portions-of-the-sm-6-production-line/", "Mk 72 and Mk 104 motors have 33-month lead times"],
+  "toma_boost": ["https://thedefensepost.com/2026/12/04/anduril-ursa-rocket-motor-supplier/", "A new Tomahawk booster from Ursa Major and Avio is in qualification"],
+  "toma_wh": ["https://www.navalnews.com/naval-news/2026/11/u-s-navy-expands-tomahawk-warhead-production-capacity-at-china-lake/", "Navy China Lake line to fill Tomahawk warheads from 2027"],
+  "jassm_eng": ["https://thedefensepost.com/2026/08/18/usaf-ge-aerospace-kratos-gek800/", "Williams F107 is JASSM's only engine; GE/Kratos chosen as second source"],
+  "jassm_assy": ["https://www.lockheedmartin.com/en-us/products/jassm/jassm-media-kit.html", "JASSM and LRASM final assembly at Troy, Alabama"],
+  "jav_motor": ["https://www.l3harris.com/newsroom/press-release/2025/09/l3harris-receives-multi-year-javelin-solid-rocket-motor-contract", "L3Harris is the sole producer of Javelin rocket motors"],
+  "jav_loc": ["https://www.l3harris.com/newsroom/editorial/2024/05/factories-future-aerojet-rocketdyne-completes-key-milestones-expansion", "L3Harris moved Javelin and Stinger propulsion to Orange County, VA"],
+  "jav_assy": ["https://www.lockheedmartin.com/en-us/products/javelin/javelin-media-kit.html", "Javelin Joint Venture final assembly at Troy, Alabama"],
+  "amraam_nammo": ["https://www.nammo.com/nammo-and-rtx-establish-new-us-rocket-motor-source/", "Nammo and RTX set up a US motor plant at Perry, FL"],
+  "amraam_motor": ["https://sofrep.com/news/americas-20-7-billion-plan-to-refill-its-air-to-air-missile-racks/", "AMRAAM motors come from Nammo (Raufoss, Norway)"],
+  "mesq": ["https://www.twz.com/land/new-500m-artillery-shell-plant-failed-to-produce-any-155mm-parts", "Mesquite shell plant had made no compliant 155mm parts by Mar 2026"],
+  "uk_withheld": ["https://ukdefencejournal.org.uk/?p=75141", "UK Defence Journal, Dec 2026: the MOD will not publish the overseas share of propellants and explosives"],
+  "uk_energetics": ["https://www.gov.uk/guidance/new-energetics-factories-for-the-uk", "MOD seeks new UK plants for RDX, HMX, TNT, nitrocellulose, nitroglycerine, nitroguanidine, AP"],
+  "kyiv_bae": ["https://kyivindependent.com/like-any-technology-its-a-race-uks-largest-ammo-maker-rebooting-chemistry-to-break-natos-dependence-on-explosive-imports/", "The last UK TNT plant closed in 2008"],
+  "bishopton": ["https://api.parliament.uk/historic-hansard/written-answers/2002/apr/10/royal-ordnance-bishopton", "Hansard 2002: Bishopton propellant closed; supply moved to Nitrochemie, Germany"],
+  "glascoed": ["https://www.baesystems.com/en/article/uks-first-fully-automated-munitions-facility-opens", "BAE Glascoed: UK's 155mm filling site, new automated line Nov 2026"],
+  "washington": ["https://www.calibredefence.co.uk/?p=8561", "BAE's Washington, Tyne and Wear plant makes the shell bodies sent to Glascoed"],
+  "hanwha": ["https://uk.marketscreener.com/quote/stock/HANWHA-AEROSPACE-CO-LTD-6493920/news/Hanwha-Aerospace-Contracts-with-BAE-Systems-to-Supply-155mm-Artillery-Propelling-charges-45422707/", "Hanwha Aerospace supplies 155mm propelling charges to BAE"],
+  "radway": ["https://www.baesystems.com/dam/jcr:27809fa7-6d4b-4e8b-ae47-f1a68d71ff87/5.56mm_%26amp%3B_7.62mm_brochure_February_2026.pdf", "BAE Radway Green makes UK 5.56 and 7.62mm; propellant maker not named"],
+  "roxel": ["https://www.roxelgroup.com/en", "Roxel makes the CAMM, Brimstone and ASRAAM rocket motors"],
+  "bolton": ["https://www.gov.uk/government/news/defence-secretary-cuts-ribbon-on-bolton-based-missile-factory", "MBDA's Bolton factory builds UK missiles"],
+  "meteor": ["https://bayern-chemie.com/en/products/meteor/", "Bayern-Chemie makes Meteor's ramjet"],
+  "nlaw": ["https://www.find-tender.service.gov.uk/Notice/024813-2024/PDF", "UK tender: Saab Karlskoga is the single NLAW supplier"],
+  "belfast": ["https://www.thalesgroup.com/en/news-centre/press-releases/delivering-resilience-thales-belfast-provide-next-batch-saab-nlaw-anti", "Thales Belfast assembles NLAW for Saab"]
+ },
+ "plants": {
+  "holston": {"name": "Holston Army Ammunition Plant", "op": "BAE Systems Ordnance Systems", "place": "Kingsport, Tennessee", "country": "US", "geo": "Kingsport, Tennessee, USA", "c": {"who": "ORDNANCE SYSTEMS", "where": "KINGSPORT"}},
+  "radford": {"name": "Radford Army Ammunition Plant", "op": "BAE Systems Ordnance Systems", "place": "Radford, Virginia", "country": "US", "geo": "Radford, Virginia, USA", "c": {"who": "ORDNANCE SYSTEMS", "where": "RADFORD"}},
+  "ampac": {"name": "AMPAC perchlorate plant", "op": "American Pacific Corporation", "place": "Cedar City, Utah", "country": "US", "geo": "Cedar City, Utah, USA", "c": {"who": "^AMERICAN PACIFIC CORP"}},
+  "crayvalley": {"name": "Cray Valley HTPB plant", "op": "TotalEnergies Cray Valley", "place": "Channelview, Texas", "country": "US", "geo": "Channelview, Texas, USA"},
+  "helicon": {"name": "Helicon Chemical HTPB plant (planned)", "op": "Helicon Chemical Company", "place": "West Virginia (site not named)", "country": "US", "status": "planned, stalled", "c": {"who": "HELICON CHEMICAL"}},
+  "goex": {"name": "GOEX black powder plant", "op": "GOEX (Estes Energetics)", "place": "Camp Minden, Louisiana", "country": "US", "geo": "Minden, Louisiana, USA", "c": {"who": "^GOEX"}},
+  "alzchem_de": {"name": "Alzchem Trostberg", "op": "Alzchem Group", "place": "Trostberg, Bavaria", "country": "DE", "geo": "Trostberg, Germany"},
+  "alzchem_sc": {"name": "Alzchem nitroguanidine plant (planned)", "op": "Alzchem", "place": "Bushy Park, Berkeley County, South Carolina", "country": "US", "geo": "Goose Creek, South Carolina, USA", "status": "planned 2029", "c": {"who": "^ALZCHEM"}},
+  "nitrochem": {"name": "Nitro-Chem", "op": "Polska Grupa Zbrojeniowa", "place": "Bydgoszcz", "country": "PL", "geo": "Bydgoszcz, Poland"},
+  "solar_in": {"name": "Solar Industries", "op": "Solar Industries India", "place": "India (plant not named)", "country": "IN"},
+  "thales_au": {"name": "Thales Australia", "op": "Thales", "place": "Australia (plant not named)", "country": "AU"},
+  "graham_tnt": {"name": "Graham TNT plant (planned)", "op": "Repkon USA / Paligen", "place": "Graham, Kentucky", "country": "US", "geo": "Graham, Kentucky, USA", "status": "planned 2029", "c": {"who": "^REPKON"}},
+  "valleyfield": {"name": "Valleyfield propellant plant", "op": "General Dynamics OTS–Canada", "place": "Salaberry-de-Valleyfield, Quebec", "country": "CA", "geo": "Salaberry-de-Valleyfield, Quebec, Canada", "c": {"who": "CANADIAN COMMERCIAL CORP|GOVERNMENT OF CANADA"}},
+  "synthesia": {"name": "Synthesia", "op": "Synthesia", "place": "Pardubice", "country": "CZ", "geo": "Pardubice, Czechia"},
+  "eurenco_fr": {"name": "Eurenco Bergerac", "op": "Eurenco", "place": "Bergerac", "country": "FR", "geo": "Bergerac, France"},
+  "iowa": {"name": "Iowa Army Ammunition Plant", "op": "American Ordnance", "place": "Middletown, Iowa", "country": "US", "geo": "Middletown, Iowa, USA", "c": {"who": "^AMERICAN ORDNANCE"}},
+  "gd_camden": {"name": "GD-OTS Camden", "op": "General Dynamics OTS", "place": "East Camden, Arkansas", "country": "US", "geo": "East Camden, Arkansas, USA", "c": {"who": "^GENERAL DYNAMICS-OTS", "where": "HAMPTON|CAMDEN"}},
+  "parsons": {"name": "Kansas Army Ammunition Plant", "op": "Day & Zimmermann", "place": "Parsons, Kansas", "country": "US", "geo": "Parsons, Kansas, USA", "status": "new line (listed 2024)"},
+  "scranton": {"name": "Scranton Army Ammunition Plant", "op": "General Dynamics OTS", "place": "Scranton, Pennsylvania", "country": "US", "geo": "Scranton, Pennsylvania, USA", "c": {"who": "GENERAL DYNAMICS", "where": "SCRANTON"}},
+  "wilkesbarre": {"name": "GD-OTS Wilkes-Barre", "op": "General Dynamics OTS", "place": "Wilkes-Barre, Pennsylvania", "country": "US", "geo": "Wilkes-Barre, Pennsylvania, USA", "c": {"who": "GENERAL DYNAMICS OTS \\(WILKES"}},
+  "imt": {"name": "IMT Defense", "op": "IMT Defense", "place": "Westerville, Ohio", "country": "US", "geo": "Westerville, Ohio, USA", "c": {"who": "^IMT "}},
+  "mesquite": {"name": "GD-OTS Mesquite shell plant", "op": "General Dynamics OTS", "place": "Mesquite, Texas", "country": "US", "geo": "Mesquite, Texas, USA", "status": "not yet delivering"},
+  "aes": {"name": "Accurate Energetic Systems", "op": "Accurate Energetic Systems", "place": "McEwen, Tennessee", "country": "US", "geo": "McEwen, Tennessee, USA", "c": {"who": "^ACCURATE ENERGETIC"}, "note": "An explosion here killed 16 people in October 2025 (Breaking Defense)."},
+  "spectra": {"name": "Spectra Technologies", "op": "Spectra Technologies", "place": "Camden, Arkansas", "country": "US", "geo": "Camden, Arkansas, USA", "c": {"who": "^SPECTRA TECHNOLOGIES"}},
+  "action": {"name": "Action Manufacturing", "op": "Action Manufacturing", "place": "Bristol, Pennsylvania", "country": "US", "geo": "Bristol, Pennsylvania, USA", "c": {"who": "^ACTION MANUFACTURING"}},
+  "amtec": {"name": "AMTEC", "op": "AMTEC Corporation", "place": "Janesville, Wisconsin", "country": "US", "geo": "Janesville, Wisconsin, USA", "c": {"who": "^AMTEC"}},
+  "armtec": {"name": "Armtec Defense Products", "op": "TransDigm", "place": "Coachella, California", "country": "US", "geo": "Coachella, California, USA", "c": {"who": "^ARMTEC"}},
+  "texarkana": {"name": "Day & Zimmermann Texarkana", "op": "Day & Zimmermann (cases with Eurenco)", "place": "Texarkana, Texas", "country": "US", "geo": "Texarkana, Texas, USA"},
+  "secsig": {"name": "Security Signals", "op": "Security Signals", "place": "Cordova, Tennessee", "country": "US", "geo": "Cordova, Tennessee, USA", "c": {"who": "^SECURITY SIGNALS"}},
+  "yoland": {"name": "Yoland Corporation", "op": "Yoland Corporation", "place": "Paterson, New Jersey", "country": "US", "geo": "Paterson, New Jersey, USA", "c": {"who": "^YOLAND"}},
+  "lm_camden": {"name": "Lockheed Martin Camden", "op": "Lockheed Martin", "place": "Camden, Arkansas", "country": "US", "geo": "Camden, Arkansas, USA"},
+  "ng_abl": {"name": "Allegany Ballistics Laboratory", "op": "Northrop Grumman", "place": "Rocket Center, West Virginia", "country": "US", "geo": "Rocket Center, West Virginia, USA"},
+  "aerojet_camden": {"name": "Aerojet Rocketdyne Camden", "op": "L3Harris (Aerojet Rocketdyne)", "place": "Camden, Arkansas", "country": "US", "geo": "Camden, Arkansas, USA"},
+  "aerojet_orange": {"name": "Aerojet Rocketdyne Orange County", "op": "L3Harris (Aerojet Rocketdyne)", "place": "Orange County, Virginia", "country": "US", "geo": "Orange, Virginia, USA"},
+  "avio_va": {"name": "Avio USA motor plant (planned)", "op": "Avio USA", "place": "Hurt, Virginia", "country": "US", "geo": "Hurt, Virginia, USA", "status": "planned 2029"},
+  "gd_niceville": {"name": "GD-OTS Niceville", "op": "General Dynamics OTS", "place": "Niceville, Florida", "country": "US", "geo": "Niceville, Florida, USA"},
+  "anpon": {"name": "Jiangsu Anpon Electrochemical", "op": "ADAMA", "place": "Huai'an, Jiangsu", "country": "CN", "geo": "Huai'an, Jiangsu, China"},
+  "raytheon_tucson": {"name": "Raytheon Tucson", "op": "RTX Raytheon", "place": "Tucson, Arizona", "country": "US", "geo": "Tucson, Arizona, USA"},
+  "raytheon_rmif": {"name": "Raytheon Redstone Missile Integration Facility", "op": "RTX Raytheon", "place": "Redstone Arsenal, Huntsville, Alabama", "country": "US", "geo": "Huntsville, Alabama, USA"},
+  "nammo_raufoss": {"name": "Nammo Raufoss", "op": "Nammo", "place": "Raufoss", "country": "NO", "geo": "Raufoss, Norway"},
+  "nammo_perry": {"name": "Nammo Perry (new motor line)", "op": "Nammo", "place": "Perry, Florida", "country": "US", "geo": "Perry, Florida, USA", "status": "planned 2027"},
+  "lm_troy": {"name": "Lockheed Martin Pike County Operations", "op": "Lockheed Martin", "place": "Troy, Alabama", "country": "US", "geo": "Troy, Alabama, USA"},
+  "williams": {"name": "Williams International", "op": "Williams International", "place": "Walled Lake, Michigan", "country": "US", "geo": "Walled Lake, Michigan, USA"},
+  "chinalake": {"name": "Naval Air Weapons Station China Lake", "op": "US Navy", "place": "Ridgecrest, California", "country": "US", "geo": "Ridgecrest, California, USA", "status": "planned 2027"},
+  "lakecity": {"name": "Lake City Army Ammunition Plant", "op": "Olin Winchester", "place": "Independence, Missouri", "country": "US", "geo": "Independence, Missouri, USA", "c": {"who": "OLIN WINCHESTER"}},
+  "stmarks": {"name": "St. Marks Powder", "op": "General Dynamics OTS", "place": "Crawfordville, Florida", "country": "US", "geo": "Crawfordville, Florida, USA"},
+  "glascoed": {"name": "BAE Systems Glascoed", "op": "BAE Systems", "place": "Glascoed, Monmouthshire", "country": "GB", "geo": "Glascoed, Monmouthshire, UK"},
+  "washington": {"name": "BAE Systems Washington", "op": "BAE Systems", "place": "Washington, Tyne and Wear", "country": "GB", "geo": "Washington, Tyne and Wear, UK"},
+  "hanwha": {"name": "Hanwha Aerospace", "op": "Hanwha Aerospace", "place": "South Korea (plant not named)", "country": "KR"},
+  "radwaygreen": {"name": "BAE Systems Radway Green", "op": "BAE Systems", "place": "Radway Green, Cheshire", "country": "GB", "geo": "Radway Green, Cheshire, UK"},
+  "mbda_bolton": {"name": "MBDA Bolton", "op": "MBDA UK", "place": "Bolton, Lancashire", "country": "GB", "geo": "Lostock, Bolton, UK"},
+  "roxel": {"name": "Roxel UK", "op": "Roxel (MBDA and Safran)", "place": "Summerfield, Kidderminster", "country": "GB", "geo": "Summerfield, Worcestershire, UK"},
+  "bayern": {"name": "Bayern-Chemie", "op": "MBDA Deutschland", "place": "Aschau am Inn, Bavaria", "country": "DE", "geo": "Aschau am Inn, Germany"},
+  "saab_karlskoga": {"name": "Saab Bofors Dynamics", "op": "Saab", "place": "Karlskoga", "country": "SE", "geo": "Karlskoga, Sweden"},
+  "thales_belfast": {"name": "Thales Belfast", "op": "Thales UK", "place": "Belfast", "country": "GB", "geo": "Belfast, UK"}
+ },
+ "weapons": [
+  {"id": "us155", "label": "155mm artillery round", "sub": "M795 shell with M232A2 propelling charge", "k": 0, "steps": [
+   {"id": "fill", "label": "Explosive fill (TNT, or IMX-104)", "kind": "chem", "to": ["lap"], "plants": [
+     {"p": "nitrochem", "ev": [{"p": "slide"}, {"p": "nitrochem"}]},
+     {"p": "solar_in", "ev": [{"p": "slide"}, {"c": {"who": "AMERICAN ORDNANCE", "what": "INDIAN TNT"}, "says": "Pentagon paid Iowa's operator to fetch Indian TNT for qualification tests"}]},
+     {"p": "thales_au", "ev": [{"p": "slide"}]},
+     {"p": "holston", "role": "IMX-104 only", "ev": [{"p": "slide"}]},
+     {"p": "graham_tnt", "ev": [{"p": "tnt_army"}, {"p": "tnt_ky"}, {"c": {"who": "^REPKON"}, "says": "Pentagon contract to set up US TNT production"}]}],
+    "ev": [{"p": "tnt_army"}, {"c": {"who": "^HIGH NOON", "what": "TRINITROTOLUENE|TNT"}, "says": "Pentagon buys TNT flake through an importer, High Noon Unlimited of Holiday, Florida"}, {"c": {"who": "GENERAL DYNAMICS-OTS|AMERICAN ORDNANCE", "what": "155MM.*TNT|TNT LOADED"}, "says": "Current 155mm orders are for TNT-filled shells"}]},
+   {"id": "nq", "label": "Nitroguanidine", "kind": "chem", "to": ["m31"], "plants": [
+     {"p": "alzchem_de", "ev": [{"p": "slide"}, {"p": "insidedef"}]},
+     {"p": "alzchem_sc", "ev": [{"p": "alz"}, {"c": {"who": "^ALZCHEM"}, "says": "Pentagon contract to establish a US nitroguanidine site"}]}],
+    "ev": [{"c": {"who": "CANADIAN COMMERCIAL|GOVERNMENT OF CANADA", "what": "NITROGUANIDINE"}, "says": "Army orders for M31A2 propellant carry separate lines for the cost of nitrocellulose and nitroguanidine"}]},
+   {"id": "nca", "label": "Nitrocellulose, grade A (triple-base propellant)", "kind": "chem", "to": ["m31"], "plants": [
+     {"p": "synthesia", "ev": [{"p": "slide"}]}, {"p": "eurenco_fr", "ev": [{"p": "slide"}]}, {"p": "radford", "ev": [{"p": "slide"}]}],
+    "note": "The Army's 2025 report to Congress says grade A nitrocellulose is not made in the US (Inside Defense); the 2024 slide lists Radford as a source."},
+   {"id": "ng", "label": "Nitroglycerin", "kind": "chem", "to": ["m31"], "plants": [
+     {"p": "valleyfield", "ev": [{"p": "slide"}]}, {"p": "radford", "ev": [{"p": "slide"}, {"c": {"who": "ORDNANCE SYSTEMS", "where": "RADFORD", "what": "NITROGLYCERIN|NITRATE ESTER"}, "says": "Pentagon funding to replace Radford's nitroglycerin plant"}]}]},
+   {"id": "m31", "label": "M31A2 triple-base propellant", "kind": "part", "to": ["lapc"], "plants": [
+     {"p": "valleyfield", "ev": [{"p": "slide"}, {"c": {"who": "CANADIAN COMMERCIAL|GOVERNMENT OF CANADA", "what": "M31A2|M31A3|NITROCELLULOSE|NITROGUANIDINE"}, "says": "Pentagon orders of M31A2 propellant through the Canadian Commercial Corporation"}]},
+     {"p": "radford", "ev": [{"p": "slide"}]}]},
+   {"id": "ncc", "label": "Nitrocellulose, grade C (M6 and igniter)", "kind": "chem", "to": ["m6"], "plants": [
+     {"p": "radford", "ev": [{"p": "slide"}, {"p": "nc"}]}]},
+   {"id": "m6", "label": "M6 propellant and clean-burning igniter", "kind": "part", "to": ["lapc"], "plants": [
+     {"p": "radford", "ev": [{"p": "slide"}]}]},
+   {"id": "case", "label": "Combustible cartridge case", "kind": "part", "to": ["lapc"], "plants": [
+     {"p": "armtec", "ev": [{"p": "slide"}, {"c": {"who": "^ARMTEC", "what": "MACS|M231|M232|COMBUSTIBLE"}, "says": "Pentagon orders of MACS combustible cases"}]},
+     {"p": "texarkana", "ev": [{"p": "slide"}]}]},
+   {"id": "redbag", "label": "Red bag", "kind": "part", "to": ["lapc"], "plants": [{"p": "yoland", "ev": [{"p": "slide"}]}]},
+   {"id": "bp", "label": "Black powder", "kind": "chem", "to": ["primer"], "plants": [
+     {"p": "goex", "ev": [{"p": "slide"}, {"p": "goex"}, {"c": {"who": "^GOEX"}, "says": "Pentagon funding for the GOEX black powder plant"}]}]},
+   {"id": "primer", "label": "M82A1 primer", "kind": "part", "to": ["lap"], "plants": [
+     {"p": "texarkana", "ev": [{"p": "slide"}]}, {"p": "secsig", "ev": [{"p": "slide"}]}]},
+   {"id": "body", "label": "Shell body (metal parts)", "kind": "part", "to": ["lap"], "plants": [
+     {"p": "scranton", "ev": [{"p": "slide"}]}, {"p": "wilkesbarre", "ev": [{"p": "slide"}]}, {"p": "imt", "ev": [{"p": "slide"}]}, {"p": "mesquite", "ev": [{"p": "slide"}, {"p": "mesq"}]}]},
+   {"id": "supp", "label": "Supplementary charge", "kind": "part", "to": ["lap"], "plants": [
+     {"p": "aes", "ev": [{"p": "slide"}]}, {"p": "spectra", "ev": [{"p": "slide"}, {"c": {"who": "^SPECTRA TECHNOLOGIES", "what": "SUPPLEMENTARY"}, "says": "Pentagon orders of TNT supplementary charges"}]}]},
+   {"id": "fuze", "label": "Fuze (M739A1)", "kind": "part", "to": ["lap"], "plants": [
+     {"p": "action", "ev": [{"p": "slide"}]}, {"p": "amtec", "ev": [{"p": "slide"}]}]},
+   {"id": "lapc", "label": "Load, assemble and pack the charges", "kind": "final", "plants": [
+     {"p": "iowa", "ev": [{"p": "slide"}, {"c": {"who": "^AMERICAN ORDNANCE", "what": "M232|M231|MACS"}, "says": "Pentagon orders to load MACS charges"}]},
+     {"p": "gd_camden", "ev": [{"p": "slide"}, {"c": {"who": "^GENERAL DYNAMICS-OTS", "where": "HAMPTON|CAMDEN", "what": "M232|M231|MACS"}, "says": "Pentagon orders to load MACS charges"}]}]},
+   {"id": "lap", "label": "Fill and assemble the shells", "kind": "final", "plants": [
+     {"p": "iowa", "ev": [{"p": "slide"}, {"c": {"who": "^AMERICAN ORDNANCE", "what": "155MM|M795"}, "says": "Pentagon orders to load 155mm shells"}]},
+     {"p": "gd_camden", "ev": [{"p": "slide"}, {"c": {"who": "^GENERAL DYNAMICS-OTS", "where": "HAMPTON|CAMDEN", "what": "155MM|M795"}, "says": "Pentagon orders to load 155mm shells"}]},
+     {"p": "parsons", "ev": [{"p": "slide"}]}]}]},
+
+  {"id": "gmlrs", "label": "GMLRS rocket", "sub": "Guided rocket fired from HIMARS and M270", "k": 0, "steps": [
+   {"id": "ap", "label": "Ammonium perchlorate (motor oxidiser)", "kind": "chem", "to": ["motor"], "plants": [{"p": "ampac", "ev": [{"p": "srm"}]}]},
+   {"id": "htpb", "label": "HTPB (motor binder)", "kind": "chem", "to": ["motor"], "plants": [
+     {"p": "crayvalley", "ev": [{"p": "htpb_sam"}, {"p": "htpb_dsiac"}]}, {"p": "helicon", "ev": [{"p": "srm"}, {"c": {"who": "HELICON CHEMICAL"}, "says": "Pentagon research award for a second domestic HTPB source"}]}]},
+   {"id": "motor", "label": "Rocket motor", "kind": "part", "to": ["final"], "plants": [
+     {"p": "ng_abl", "ev": [{"s": {"mun": "gmlrs", "who": "NORTHROP GRUMMAN", "what": "MOTOR"}}]},
+     {"p": "aerojet_camden", "ev": [{"s": {"mun": "gmlrs", "who": "AEROJET", "what": "MOTOR"}}]},
+     {"p": "gd_camden", "status": "qualifying", "ev": [{"p": "gd_srm"}]},
+     {"p": "avio_va", "ev": [{"p": "avio"}]}]},
+   {"id": "rdx", "label": "RDX (in the PBXN-109 warhead fill)", "kind": "chem", "to": ["warhead"], "plants": [
+     {"p": "holston", "ev": [{"p": "holston"}, {"c": {"who": "ORDNANCE SYSTEMS", "where": "KINGSPORT", "what": "RDX|HMX"}, "says": "Pentagon funding for RDX and HMX production at Holston"}]}], "ev": [{"p": "gmlrs_wh"}]},
+   {"id": "warhead", "label": "Warhead", "kind": "part", "to": ["final"], "plants": [
+     {"p": "gd_niceville", "ev": [{"s": {"mun": "gmlrs", "who": "GENERAL DYNAMICS", "what": "WARHEAD|13540776"}}, {"p": "gmlrs_wh"}]},
+     {"p": "ng_abl", "role": "alternative warhead", "ev": [{"s": {"mun": "gmlrs", "who": "NORTHROP GRUMMAN", "what": "WARHEAD"}}]}]},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [
+     {"p": "lm_camden", "ev": [{"p": "camden"}, {"c": {"who": "LOCKHEED MARTIN", "what": "GMLRS|GUIDED MULTIPLE LAUNCH", "where": "CAMDEN"}, "says": "Pentagon GMLRS orders performed at Camden"}]}]}]},
+
+  {"id": "prsm", "label": "PrSM missile", "sub": "Precision Strike Missile, Increment 1", "k": 0, "steps": [
+   {"id": "ap", "label": "Ammonium perchlorate (motor oxidiser)", "kind": "chem", "to": ["motor"], "plants": [{"p": "ampac", "ev": [{"p": "srm"}]}]},
+   {"id": "htpb", "label": "HTPB (motor binder)", "kind": "chem", "to": ["motor"], "plants": [{"p": "crayvalley", "ev": [{"p": "htpb_sam"}, {"p": "htpb_dsiac"}]}, {"p": "helicon", "ev": [{"p": "srm"}]}]},
+   {"id": "motor", "label": "Rocket motor", "kind": "part", "to": ["final"], "plants": [
+     {"p": "ng_abl", "ev": [{"s": {"mun": "prsm", "who": "NORTHROP GRUMMAN", "what": "MOTOR"}}]},
+     {"p": "avio_va", "ev": [{"p": "avio"}]}]},
+   {"id": "warhead", "label": "Warhead", "kind": "part", "to": ["final"], "plants": [{"p": "gd_niceville", "ev": [{"s": {"mun": "prsm", "who": "GENERAL DYNAMICS", "what": "WARHEAD"}}]}]},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "lm_camden", "ev": [{"p": "camden"}]}]}]},
+
+  {"id": "pac3", "label": "PAC-3 MSE interceptor", "sub": "Patriot missile", "k": 0, "steps": [
+   {"id": "ap", "label": "Ammonium perchlorate (motor oxidiser)", "kind": "chem", "to": ["motor"], "plants": [{"p": "ampac", "ev": [{"p": "srm"}]}]},
+   {"id": "htpb", "label": "HTPB (motor binder)", "kind": "chem", "to": ["motor"], "plants": [{"p": "crayvalley", "ev": [{"p": "htpb_sam"}, {"p": "htpb_dsiac"}]}, {"p": "helicon", "ev": [{"p": "srm"}]}]},
+   {"id": "dp", "label": "Dechlorane Plus (in the rocket motor)", "kind": "chem", "to": ["motor"], "plants": [{"p": "anpon", "ev": [{"p": "dp_un"}]}],
+    "ev": [{"c": {"who": "LOCKHEED MARTIN", "what": "DECHLORANE"}, "says": "Pentagon pays Lockheed to replace Dechlorane Plus in the PAC-3 motor because it is going out of production"}]},
+   {"id": "motor", "label": "Rocket motor", "kind": "part", "to": ["final"], "plants": [
+     {"p": "aerojet_camden", "ev": [{"s": {"mun": "pac3", "who": "AEROJET"}}, {"p": "pac3_l3"}, {"p": "pac3_bd"}]},
+     {"p": "ng_abl", "status": "second line ordered 2026", "ev": [{"p": "pac3_bd"}, {"p": "pac3_ng"}]}]},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "lm_camden", "ev": [{"p": "camden_pac3"}, {"p": "camden"}]}]}]},
+
+  {"id": "sm6", "label": "SM-6 missile", "sub": "Standard Missile 6 (Mk 72 booster, Mk 104 motor)", "k": 0, "steps": [
+   {"id": "ap", "label": "Ammonium perchlorate (motor oxidiser)", "kind": "chem", "to": ["motor"], "plants": [{"p": "ampac", "ev": [{"p": "srm"}]}]},
+   {"id": "htpb", "label": "HTPB (motor binder)", "kind": "chem", "to": ["motor"], "plants": [{"p": "crayvalley", "ev": [{"p": "htpb_sam"}, {"p": "htpb_dsiac"}]}, {"p": "helicon", "ev": [{"p": "srm"}]}]},
+   {"id": "motor", "label": "Mk 72 booster and Mk 104 rocket motor", "kind": "part", "to": ["final"], "plants": [
+     {"p": "aerojet_camden", "ev": [{"p": "sm_l3"}, {"p": "sm_lead"}, {"s": {"mun": "sm6", "who": "AEROJET|L3HARRIS", "what": "MK ?72|MK ?104|MOTOR|BOOSTER"}}]},
+     {"p": "nammo_perry", "ev": [{"p": "sm_2nd"}]}]},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "raytheon_rmif", "ev": [{"p": "sm_rmif"}]}],
+    "ev": [{"c": {"who": "RAYTHEON", "what": "SM-6|STANDARD MISSILE"}, "says": "Pentagon SM-6 orders"}],
+    "note": "The Pentagon's SM-6 contracts give Tucson as the place of performance; Raytheon says final assembly and test happen at its Redstone Arsenal factory."}]},
+
+  {"id": "tomahawk", "label": "Tomahawk cruise missile", "sub": "Mk 135 booster, F107 engine", "k": 0, "steps": [
+   {"id": "ap", "label": "Ammonium perchlorate (booster oxidiser)", "kind": "chem", "to": ["booster"], "plants": [{"p": "ampac", "ev": [{"p": "srm"}]}]},
+   {"id": "booster", "label": "Mk 135 booster", "kind": "part", "to": ["final"], "plants": [
+     {"p": "aerojet_camden", "ev": [{"p": "toma_boost"}, {"s": {"mun": "tomahawk", "who": "AEROJET|L3HARRIS", "what": "BOOST|MOTOR"}}]},
+     {"p": "avio_va", "status": "qualifying", "ev": [{"p": "toma_boost"}]}]},
+   {"id": "engine", "label": "F107 turbofan engine", "kind": "part", "to": ["final"], "plants": [{"p": "williams", "ev": [{"p": "jassm_eng"}]}]},
+   {"id": "warhead", "label": "Warhead fill", "kind": "part", "to": ["final"], "plants": [{"p": "chinalake", "ev": [{"p": "toma_wh"}]}], "note": "Who fills Tomahawk warheads today is not public; the Navy's own line at China Lake starts in 2027."},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "raytheon_tucson", "ev": [{"c": {"who": "RAYTHEON", "what": "TOMAHAWK|TACTOM"}, "says": "Pentagon Tomahawk orders"}]}]}]},
+
+  {"id": "amraam", "label": "AMRAAM air-to-air missile", "sub": "AIM-120", "k": 0, "steps": [
+   {"id": "motor", "label": "Rocket motor", "kind": "part", "to": ["final"], "plants": [
+     {"p": "nammo_raufoss", "ev": [{"p": "amraam_motor"}, {"s": {"mun": "amraam", "who": "NAMMO", "what": "MOTOR"}}]},
+     {"p": "nammo_perry", "ev": [{"p": "amraam_nammo"}]}]},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "raytheon_tucson", "ev": [{"c": {"who": "RAYTHEON", "what": "AMRAAM|ADVANCED MEDIUM RANGE"}, "says": "Pentagon AMRAAM orders"}]}]}]},
+
+  {"id": "javelin", "label": "Javelin anti-tank missile", "sub": "Javelin Joint Venture (Raytheon and Lockheed Martin)", "k": 0, "steps": [
+   {"id": "motor", "label": "Launch and flight motors", "kind": "part", "to": ["final"], "plants": [{"p": "aerojet_orange", "ev": [{"p": "jav_motor"}, {"p": "jav_loc"}]}],
+    "note": "L3Harris calls itself the sole producer of Javelin motors; its releases place the work at Orange County, Virginia and at Camden, Arkansas."},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "lm_troy", "ev": [{"p": "jav_assy"}, {"c": {"who": "JAVELIN", "what": "JAVELIN"}, "says": "Pentagon Javelin orders"}]}]}]},
+
+  {"id": "stinger", "label": "Stinger missile", "sub": "FIM-92", "k": 0, "steps": [
+   {"id": "motor", "label": "Rocket motor", "kind": "part", "to": ["final"], "plants": [{"p": "aerojet_camden", "ev": [{"s": {"mun": "stinger", "who": "AEROJET", "what": "MOTOR"}}, {"p": "jav_loc"}]}],
+    "note": "Raytheon's subcontract reports put the Stinger motor work at Camden, Arkansas; L3Harris says it moved Stinger propulsion to Orange County, Virginia in 2024. Either way, one company makes it."},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "raytheon_tucson", "ev": [{"c": {"who": "RAYTHEON", "what": "STINGER"}, "says": "Pentagon Stinger orders"}]}]}]},
+
+  {"id": "jassm", "label": "JASSM / LRASM cruise missile", "sub": "Air-launched", "k": 0, "steps": [
+   {"id": "engine", "label": "F107 turbofan engine", "kind": "part", "to": ["final"], "plants": [{"p": "williams", "ev": [{"p": "jassm_eng"}]}]},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "lm_troy", "ev": [{"p": "jassm_assy"}, {"c": {"who": "LOCKHEED MARTIN", "what": "JASSM|LRASM"}, "says": "Pentagon JASSM and LRASM orders"}]}]}]},
+
+  {"id": "smallarms", "label": "5.56mm and 7.62mm rifle ammunition", "sub": "Army small-arms ammunition", "k": 0, "steps": [
+   {"id": "nc", "label": "Nitrocellulose", "kind": "chem", "to": ["powder"], "plants": [{"p": "radford", "ev": [{"p": "nc"}]}]},
+   {"id": "powder", "label": "Ball powder propellant", "kind": "chem", "to": ["final"], "plants": [{"p": "stmarks", "ev": [{"p": "stmarks"}]}]},
+   {"id": "primer", "label": "Primer explosive (lead styphnate)", "kind": "chem", "to": ["final"], "plants": [], "note": "The Army says primer materials come from single-source suppliers but does not name them.", "ev": [{"p": "primers"}]},
+   {"id": "final", "label": "Load and assemble the cartridges", "kind": "final", "plants": [{"p": "lakecity", "ev": [{"c": {"who": "OLIN WINCHESTER"}, "says": "Pentagon orders to Lake City's operator"}]}]}]},
+
+  {"id": "uk155", "label": "155mm artillery round (UK)", "sub": "For AS90 and its successor", "k": 1, "steps": [
+   {"id": "fill", "label": "Explosive fill (TNT)", "kind": "chem", "to": ["lap"], "plants": [], "note": "The last UK TNT plant closed in 2008. The MOD does not publish where the fill now comes from.", "ev": [{"p": "kyiv_bae"}, {"p": "uk_withheld"}]},
+   {"id": "prop", "label": "Propellant", "kind": "chem", "to": ["charge"], "plants": [], "note": "No UK plant has made gun propellant at scale since Bishopton closed around 2002, when supply moved to Germany. The MOD does not say where it comes from now and is seeking new UK plants.", "ev": [{"p": "bishopton"}, {"p": "uk_energetics"}, {"p": "uk_withheld"}]},
+   {"id": "charge", "label": "Propelling charges", "kind": "part", "to": ["lap"], "plants": [{"p": "hanwha", "ev": [{"p": "hanwha"}]}]},
+   {"id": "body", "label": "Shell body", "kind": "part", "to": ["lap"], "plants": [{"p": "washington", "ev": [{"p": "washington"}]}]},
+   {"id": "lap", "label": "Fill and assemble the shells", "kind": "final", "plants": [{"p": "glascoed", "ev": [{"p": "glascoed"}]}]}]},
+
+  {"id": "uk556", "label": "5.56mm and 7.62mm ammunition (UK)", "sub": "", "k": 1, "steps": [
+   {"id": "prop", "label": "Propellant", "kind": "chem", "to": ["final"], "plants": [], "note": "BAE does not name the propellant maker, and no UK plant makes small-arms propellant at scale.", "ev": [{"p": "radway"}, {"p": "bishopton"}]},
+   {"id": "final", "label": "Load and assemble the cartridges", "kind": "final", "plants": [{"p": "radwaygreen", "ev": [{"p": "radway"}]}]}]},
+
+  {"id": "ukmissiles", "label": "Brimstone, CAMM and ASRAAM missiles", "sub": "MBDA UK", "k": 1, "steps": [
+   {"id": "motor", "label": "Rocket motors", "kind": "part", "to": ["final"], "plants": [{"p": "roxel", "ev": [{"p": "roxel"}]}]},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "mbda_bolton", "ev": [{"p": "bolton"}]}]}]},
+
+  {"id": "meteor", "label": "Meteor air-to-air missile", "sub": "MBDA", "k": 1, "steps": [
+   {"id": "motor", "label": "Ramjet motor", "kind": "part", "to": ["final"], "plants": [{"p": "bayern", "ev": [{"p": "meteor"}]}]},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "mbda_bolton", "ev": [{"p": "bolton"}]}]}]},
+
+  {"id": "nlaw", "label": "NLAW anti-tank weapon", "sub": "Saab, assembled by Thales in Belfast", "k": 1, "steps": [
+   {"id": "missile", "label": "Missile and motor", "kind": "part", "to": ["final"], "plants": [{"p": "saab_karlskoga", "ev": [{"p": "nlaw"}]}]},
+   {"id": "final", "label": "Final assembly", "kind": "final", "plants": [{"p": "thales_belfast", "ev": [{"p": "belfast"}]}]}]}
+ ]
+}

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>West map | Clifford Number</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0b0f14;color:#e6edf3;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#top{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#0f151c;border-bottom:1px solid #1e2935;z-index:30;flex-wrap:nowrap}
+.brand{font-weight:800;letter-spacing:.06em;white-space:nowrap}.brand span{color:#d6a45d}
+.search{position:relative;flex:1;min-width:120px}
+.search input{width:100%;background:#151d27;border:1px solid #243140;border-radius:8px;padding:8px 10px;outline:none}
+.search input:focus{border-color:#4ea8ff}
+#hits{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#121a23;border:1px solid #243140;border-radius:8px;max-height:60vh;overflow:auto;display:none;z-index:50;box-shadow:0 12px 30px #000a}
+.seg{display:flex;border:1px solid #243140;border-radius:8px;overflow:hidden}
+.seg button{background:#151d27;border:0;padding:8px 10px;cursor:pointer}.seg button.on{background:#d6a45d;color:#111;font-weight:700}
+.btn{background:#151d27;border:1px solid #243140;border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}
+.btn:hover,.seg button:hover{border-color:#4ea8ff}
+#stage{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0;background:#0b0f14;z-index:0}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.78) contrast(.92) saturate(.35)}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.leaflet-container{background:#0b0f14;font:inherit}
+.leaflet-control-attribution{background:#0b0f14cc!important;color:#7d8a99!important}.leaflet-control-attribution a{color:#9fb0c3!important}
+.leaflet-bar a{background:#151d27;color:#e6edf3;border-color:#243140}.leaflet-bar a:hover{background:#1c2733;color:#fff}
+#card{position:absolute;z-index:20;min-width:230px;max-width:300px;background:#121a23;border:1px solid #2a3a4c;border-radius:10px;padding:11px 12px;box-shadow:0 14px 34px #000c;display:none}
+#card h3{margin:0 18px 6px 0;font-size:14px;line-height:1.25}
+#card .x{position:absolute;right:6px;top:4px;background:none;border:0;font-size:18px;cursor:pointer;color:#8b99a8}
+.kv{display:grid;grid-template-columns:78px 1fr;gap:2px 8px;font-size:12.5px}.kv b{color:#8b99a8;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.view{margin-top:8px;background:none;border:0;color:#4ea8ff;cursor:pointer;padding:0;font-weight:600}
+.stack{margin:0;padding:0;list-style:none;max-height:240px;overflow:auto}.stack li{padding:5px 2px;border-top:1px solid #1e2935;cursor:pointer;display:flex;gap:8px;align-items:center}
+.panel{position:absolute;top:0;bottom:0;width:390px;max-width:100%;background:#0f151cf5;border:1px solid #1e2935;z-index:25;display:flex;flex-direction:column}
+.panel.left{left:0;border-left:0}.panel.right{right:0;border-right:0}.hidden{display:none!important}
+.phead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #1e2935}
+.phead h2{font-size:15px;margin:0;flex:1}.phead .x{background:none;border:0;font-size:20px;cursor:pointer;color:#8b99a8}
+.tabs{display:flex;border-bottom:1px solid #1e2935}.tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:9px 4px;cursor:pointer;color:#9fb0c3}
+.tabs button.on{color:#fff;border-bottom-color:#d6a45d}
+.pbody{overflow:auto;flex:1;padding:0}
+.row{display:flex;gap:9px;align-items:center;padding:8px 12px;border-bottom:1px solid #16202b;cursor:pointer}.row:hover{background:#151d27}
+.row .nm{flex:1;min-width:0}.row .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row small{color:#8b99a8}.row .amt{font-variant-numeric:tabular-nums;white-space:nowrap;color:#cbd5e1}
+.more{display:block;width:100%;padding:10px;background:none;border:0;color:#4ea8ff;cursor:pointer}
+.filter{margin:8px 12px;width:calc(100% - 24px);background:#151d27;border:1px solid #243140;border-radius:8px;padding:7px 9px;outline:none}
+.sec{padding:12px 14px;border-bottom:1px solid #16202b}.sec h4{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b99a8;font-weight:600}
+.big{font-size:22px;font-weight:700}.sub{color:#8b99a8;font-size:12.5px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:5px 0;font-size:13px}.bar i{grid-column:1/3;height:4px;border-radius:2px;background:#1e2935;display:block;overflow:hidden}.bar i b{display:block;height:100%}
+.tag{display:inline-block;border:1px solid #2a3a4c;border-radius:999px;padding:1px 8px;font-size:11.5px;margin:0 4px 4px 0;color:#cbd5e1}
+.link{color:#4ea8ff;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+#legend{position:absolute;left:10px;bottom:44px;z-index:15;background:#0f151ce8;border:1px solid #1e2935;border-radius:10px;max-height:calc(100% - 70px);overflow:auto;font-size:12.5px;min-width:44px}
+#legend summary{cursor:pointer;padding:7px 10px;list-style:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9fb0c3}
+#legend .lg{display:flex;gap:8px;align-items:center;padding:3px 10px;cursor:pointer;white-space:nowrap}.lg.off{opacity:.32}.lg span.c{color:#8b99a8;margin-left:auto;padding-left:12px;font-variant-numeric:tabular-nums}
+#legend .quick{display:flex;gap:6px;padding:4px 10px 8px}#legend .quick button{background:#151d27;border:1px solid #243140;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:11.5px}
+#focus{position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:27;background:#d6a45d;color:#111;border-radius:999px;padding:5px 8px 5px 13px;font-weight:600;display:none;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#focus button{background:none;border:0;color:#111;font-size:16px;cursor:pointer;margin-left:4px}
+#stats{display:flex;gap:18px;padding:7px 12px;background:#0f151c;border-top:1px solid #1e2935;overflow-x:auto;white-space:nowrap;z-index:30;scrollbar-width:none}
+#stats div b{display:block;font-size:17px;font-variant-numeric:tabular-nums}#stats div span{font-size:11px;color:#8b99a8;text-transform:uppercase;letter-spacing:.06em}
+#about{position:absolute;inset:0;background:#000a;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+#about>div{background:#121a23;border:1px solid #2a3a4c;border-radius:12px;max-width:640px;max-height:90%;overflow:auto;padding:18px 20px}
+#about h2{margin:0 0 8px}#about p,#about li{color:#cbd5e1}#about ul{padding-left:18px}
+.only{display:inline-block;background:#ff3b30;color:#fff;border-radius:4px;padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.plan{display:inline-block;border:1px dashed #6b7a8a;color:#9fb0c3;border-radius:4px;padding:0 6px;font-size:11px;white-space:nowrap}
+.abroad{display:inline-block;border:1px solid #6b7a8a;color:#cbd5e1;border-radius:4px;padding:0 6px;font-size:11px;white-space:nowrap}
+.step{padding:10px 14px;border-bottom:1px solid #16202b}.step h5{margin:0 0 6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9fb0c3;font-weight:600;display:flex;gap:8px;align-items:center}
+.pl{margin:6px 0 2px}.pl .who{font-weight:600}.pl .where{color:#8b99a8;font-size:12.5px}
+.ev{font-size:12px;color:#9fb0c3;margin:3px 0 0 14px;line-height:1.4}.ev a{color:#4ea8ff;text-decoration:none}.ev b{color:#cbd5e1;font-weight:600}
+.halts{background:#2a1215;border:1px solid #5c2328;border-radius:8px;padding:9px 11px;margin:4px 0 2px;font-size:13px}.halts b{color:#ff8a80}
+.kind{width:10px;height:10px;transform:rotate(45deg);display:inline-block;flex:none;margin:0 3px}
+@media (max-width:720px){
+ .brand{display:none}#top{padding:6px}.btn span{display:none}
+ .panel{width:100%;top:auto;height:72%;border-radius:14px 14px 0 0;border:1px solid #2a3a4c}
+ #legend{bottom:8px;max-height:55%}#stats{gap:14px}#stats div b{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="top">
+  <div class="brand" title="The Clifford Number: the Western defence industry, company by company">CLIFFORD<span>NUMBER</span></div>
+  <div class="search"><input id="q" placeholder="Search company, ID, CAGE code…" autocomplete="off"><div id="hits"></div></div>
+  <div class="seg" id="country"><button data-k="-1" class="on">All</button><button data-k="0">US</button><button data-k="1">UK</button></div>
+  <button class="btn" id="bDir">☰<span> Directory</span></button>
+  <button class="btn" id="bChk" title="Which plant's shutdown would halt each weapon">⚠<span> Chokepoints</span></button>
+  <button class="btn" id="bExp">⭳<span> Export</span></button>
+  <button class="btn" id="bAbout">?</button>
+ </header>
+ <div id="stage">
+  <div id="map"></div><canvas id="cv"></canvas>
+  <div id="focus"></div>
+  <div id="card"></div>
+  <details id="legend" open><summary>Legend</summary><div id="lgBody"></div></details>
+  <aside id="dir" class="panel left hidden">
+   <div class="phead"><h2>Directory</h2><button class="x" data-close="dir">×</button></div>
+   <div class="tabs" id="tabs"><button data-t="co" class="on">Companies</button><button data-t="gr">Groups</button><button data-t="pg">Weapons</button><button data-t="pe">People</button></div>
+   <input class="filter" id="dq" placeholder="Filter this list…">
+   <div class="pbody" id="dirBody"></div>
+  </aside>
+  <aside id="chk" class="panel left hidden">
+   <div class="phead"><h2>What would stop it</h2><button class="x" data-close="chk">×</button></div>
+   <div class="tabs" id="ctabs"><button data-t="w" class="on">Weapons</button><button data-t="p">Plants</button></div>
+   <div class="pbody" id="chkBody"></div>
+  </aside>
+  <aside id="dos" class="panel right hidden"></aside>
+  <div id="about"><div id="aboutBody"></div></div>
+ </div>
+ <footer id="stats"></footer>
+</div>
+<script src="leaflet/leaflet.js"></script>
+<script src="data/base.js"></script>
+<script>
+(()=>{'use strict';
+const B=window.WM_BASE,N=B.n.length,CATS=B.cats,NC=CATS.length,$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SYM=['$','£'];
+function money(v,cur){const s=SYM[cur||0],a=Math.abs(v),g=v<0?'−':'';if(a>=1e12)return g+s+(a/1e12).toFixed(2)+'tn';if(a>=1e9)return g+s+(a/1e9).toFixed(a>=1e10?0:1)+'bn';if(a>=1e6)return g+s+(a/1e6).toFixed(a>=1e7?0:1)+'m';if(a>=1e3)return g+s+Math.round(a/1e3)+'k';return g+s+Math.round(a)}
+const num=n=>n.toLocaleString('en-US');
+const title=s=>String(s||'').toLowerCase().replace(/(^|[\s\-\/(,.&])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Llc|Inc|Usa|Us|Bae|Rtx|Ltd|Plc|Lp|Llp|Ii|Iii|Iv|It|Uk|Gmbh|Dod|Mod)\b/g,m=>m.toUpperCase()).replace(/R&d/g,'R&D').replace(/ (Sa|Ag|Se|Ab|Nv|Bv|Srl|Oy|Asa)$/,m=>m.toUpperCase());
+const KN=['United States','United Kingdom','Other'];
+const SRC={'usaspending-dod-fy2024-fy2026':'USAspending.gov, Department of Defense contract actions, fiscal years 2024–2026','uk-mod':'Ministry of Defence payments over £25,000, published monthly on GOV.UK (January 2021 – March 2026); Companies House register and its register of persons with significant control (6 December 2026); MOD contract award notices on Contracts Finder, 2021–2026; USAspending.gov for Pentagon figures'};
+const PX=B.px||[],AW=B.aw||[],wt=i=>Math.max(B.t[i],0)*(B.cur[i]?1.27:1)+(PX[i]||0);
+// the figure shown beside a company in lists: what the MOD paid a UK company, else what the Pentagon obligated to it, else the value on its award notices, else a dash
+const amt=i=>B.cur[i]?(B.t[i]>0?money(B.t[i],1):PX[i]>0?money(PX[i],0):AW[i]>0?money(AW[i],1)+' <i style="font-style:normal;color:#8b99a8">awarded</i>':'—'):money(B.t[i],0);
+// mercator
+const MX=new Float64Array(N),MY=new Float64Array(N),HAS=new Uint8Array(N);
+for(let i=0;i<N;i++){const la=B.la[i],lo=B.lo[i];if(la==null)continue;HAS[i]=1;MX[i]=(lo+180)/360;const s=Math.sin(la*Math.PI/180);MY[i]=.5-Math.log((1+s)/(1-s))/(4*Math.PI)}
+const RAD=new Float32Array(N);for(let i=0;i<N;i++){const v=Math.max(wt(i),1e5);RAD[i]=3+1.35*(Math.log10(v)-5)}
+const S={cats:new Set(CATS.map((c,i)=>i)),k:-1,focus:null,sel:-1,tab:'co',limit:200,dq:''};
+const pass=i=>S.cats.has(B.c[i])&&(S.k<0||B.k[i]===S.k)&&(!S.focus||S.focus.set.has(i));
+
+// ---------- map
+const map=L.map('map',{zoomControl:false,minZoom:2,maxZoom:18,zoomSnap:.5,worldCopyJump:false}).setView([39.5,-96],4);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+L.control.zoom({position:'bottomright'}).addTo(map);
+const cv=$('#cv'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,dots=[],clus=[],raf=0,detail=null;
+function size(){const r=$('#stage').getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+function redraw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
+function draw(){
+ ctx.clearRect(0,0,W,H);const z=map.getZoom(),sc=256*Math.pow(2,z),pb=map.getPixelBounds(),ox=pb.min.x,oy=pb.min.y;
+ const vi=[],vx=[],vy=[];
+ for(let i=0;i<N;i++){if(!HAS[i]||!pass(i))continue;const x=MX[i]*sc-ox;if(x<-24||x>W+24)continue;const y=MY[i]*sc-oy;if(y<-24||y>H+24)continue;vi.push(i);vx.push(x);vy.push(y)}
+ dots=[];clus=[];
+ const doCluster=z<12&&vi.length>1800;
+ if(doCluster){
+  const cells=new Map(),G=58;
+  for(let j=0;j<vi.length;j++){const key=(Math.floor(vx[j]/G)+8)*8192+(Math.floor(vy[j]/G)+8);let c=cells.get(key);
+   if(!c){c={n:0,sx:0,sy:0,cat:new Float64Array(NC),tot:0,x0:1,x1:0,y0:1,y1:0,first:j};cells.set(key,c)}
+   const i=vi[j],v=wt(i)+1;c.n++;c.sx+=vx[j];c.sy+=vy[j];c.cat[B.c[i]]+=v;c.tot+=v;if(MX[i]<c.x0)c.x0=MX[i];if(MX[i]>c.x1)c.x1=MX[i];if(MY[i]<c.y0)c.y0=MY[i];if(MY[i]>c.y1)c.y1=MY[i]}
+  for(const c of cells.values()){if(c.n===1){const j=c.first;dots.push({i:vi[j],x:vx[j],y:vy[j],r:RAD[vi[j]]});continue}
+   clus.push({x:c.sx/c.n,y:c.sy/c.n,n:c.n,r:11+5.2*Math.log10(c.n),b:c})}
+ }else for(let j=0;j<vi.length;j++)dots.push({i:vi[j],x:vx[j],y:vy[j],r:RAD[vi[j]]});
+ // work sites of the open company
+ if(detail&&(detail.sites||detail.us_sites)&&S.sel>=0&&HAS[S.sel]){const hx=MX[S.sel]*sc-ox,hy=MY[S.sel]*sc-oy;ctx.lineWidth=1;
+  for(const s of (detail.sites||[]).concat(detail.us_sites||[])){if(s[4]==null)continue;const mx=(s[5]+180)/360,sn=Math.sin(s[4]*Math.PI/180),my=.5-Math.log((1+sn)/(1-sn))/(4*Math.PI),x=mx*sc-ox,y=my*sc-oy;
+   ctx.strokeStyle='#ffffff55';ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(x,y);ctx.stroke();
+   const r=4+1.6*Math.max(0,Math.log10(Math.max(s[3],1e5))-5);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.lineWidth=1}}
+ for(let j=dots.length-1;j>=0;j--){const d=dots[j];ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,7);ctx.fillStyle=CATS[B.c[d.i]][2];ctx.globalAlpha=B.pr[d.i]===1?.55:.9;ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=1;ctx.strokeStyle='#0b0f14';ctx.stroke();
+  if(d.i===S.sel){ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(d.x,d.y,d.r+3,0,7);ctx.stroke()}}
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const c of clus){ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,7);ctx.fillStyle='#0f151ce6';ctx.fill();
+  // ring = what the money here is spent on
+  let a0=-Math.PI/2;ctx.lineWidth=3.5;for(let k=0;k<NC;k++){const sh=c.b.cat[k]/c.b.tot;if(sh<.004)continue;const a1=a0+sh*2*Math.PI;ctx.beginPath();ctx.arc(c.x,c.y,c.r,a0,a1);ctx.strokeStyle=CATS[k][2];ctx.stroke();a0=a1}
+  ctx.fillStyle='#e6edf3';ctx.font='600 '+(c.n>999?10.5:11.5)+'px system-ui';ctx.fillText(c.n>999?(c.n/1000).toFixed(c.n>9999?0:1)+'k':c.n,c.x,c.y+.5)}
+ if(CH&&chkOn())drawChain(sc,ox,oy);else chainDots=[];
+ placeCard();
+}
+map.on('move zoom moveend zoomend resize',redraw);map.on('zoomstart',()=>{cv.style.opacity=0});map.on('zoomend',()=>{cv.style.opacity=1});
+window.addEventListener('resize',()=>{size();redraw()});
+function hit(p){let best=null,bd=1e9,st=[];for(const d of dots){const dx=d.x-p.x,dy=d.y-p.y,q=Math.hypot(dx,dy);if(q<=d.r+5){st.push(d.i);if(q<bd){bd=q;best=d}}}
+ if(best)return{dot:best,stack:st};for(const c of clus)if(Math.hypot(c.x-p.x,c.y-p.y)<=c.r+2)return{clu:c};return null}
+map.on('click',e=>{if(chainClick(e.containerPoint))return;const h=hit(e.containerPoint);if(!h){closeCard();return}
+ if(h.clu){const b=h.clu.b,un=(x,y)=>{const n=Math.PI-2*Math.PI*y;return[180/Math.PI*Math.atan(.5*(Math.exp(n)-Math.exp(-n))),x*360-180]};
+  const bb=L.latLngBounds(un(b.x0,b.y1),un(b.x1,b.y0));if(bb.getNorth()-bb.getSouth()<1e-4&&bb.getEast()-bb.getWest()<1e-4)map.setView(bb.getCenter(),Math.min(map.getZoom()+3,17));else map.fitBounds(bb,{padding:[60,60],maxZoom:Math.max(map.getZoom()+1,Math.min(map.getZoom()+4,15))});return}
+ if(h.stack.length>1)showStack(h.stack,h.dot.i);else select(h.dot.i,false)});
+map.on('mousemove',e=>{$('#map').style.cursor=chainHit(e.containerPoint)>=0||hit(e.containerPoint)?'pointer':''});
+
+// ---------- card
+const card=$('#card');let cardAt=-1;
+function cardHtml(i){const c=CATS[B.c[i]],g=B.g[i];
+ return `<button class="x" data-x="card">×</button><h3>${esc(title(B.n[i]))}</h3><div class="kv">
+ <b>${B.k[i]===1&&B.cur[i]?'Company no.':'UEI'}</b><span>${esc(B.u[i])}${B.cg[i]?' · CAGE '+esc(B.cg[i]):''}</span>
+ <b>Category</b><span class="chip"><i class="dot" style="background:${c[2]}"></i>${esc(c[1])}</span>
+ <b>Region</b><span>${esc(B.rg[B.r[i]])}${B.k[i]===2?'':', '+(B.k[i]?'UK':'US')}</span>
+ ${B.cur[i]?`<b>MOD paid</b><span>${B.t[i]?money(B.t[i],1)+' <small style="color:#8b99a8">Jan 2021–Mar 2026</small>':'<small style="color:#8b99a8">no payment over £25,000 found</small>'}</span>${AW[i]>0?`<b>Awards</b><span>${money(AW[i],1)} <small style="color:#8b99a8">notices 2021–26</small></span>`:''}${PX[i]>0?`<b>Pentagon</b><span>${money(PX[i],0)} <small style="color:#8b99a8">FY24–26</small></span>`:''}`
+ :`<b>Pentagon</b><span>${money(B.t[i],0)} <small style="color:#8b99a8">FY24–26</small></span>`}
+ ${g>=0&&B.groups.m[g]>1?`<b>Group</b><span>${esc(title(B.groups.n[g]))} (${B.groups.m[g]})</span>`:''}</div>
+ <button class="view" data-view="${i}">View →</button>`}
+function select(i,fly){S.sel=i;cardAt=i;cardPlant=-1;card.innerHTML=cardHtml(i);card.style.display='block';if(fly&&HAS[i])map.setView([B.la[i],B.lo[i]],Math.max(map.getZoom(),11));redraw()}
+function showStack(st,first){cardAt=first;cardPlant=-1;S.sel=-1;card.innerHTML=`<button class="x" data-x="card">×</button><h3>${st.length} companies here</h3><ul class="stack">`+st.slice(0,60).map(i=>`<li data-pick="${i}"><i class="dot" style="background:${CATS[B.c[i]][2]}"></i><span style="flex:1">${esc(title(B.n[i]))}</span><small style="color:#8b99a8">${amt(i)}</small></li>`).join('')+'</ul>';card.style.display='block';redraw()}
+function closeCard(){card.style.display='none';cardAt=-1;cardPlant=-1;if($('#dos').classList.contains('hidden')){S.sel=-1;detail=null}redraw()}
+function placeCard(){let ll;if(cardPlant>=0&&CH){const q=CH.plants[cardPlant];if(q.la==null){card.style.left='10px';card.style.top='10px';return}ll=[q.la,q.lo]}else if(cardAt>=0&&HAS[cardAt])ll=[B.la[cardAt],B.lo[cardAt]];else return;const p=map.latLngToContainerPoint(ll);const w=card.offsetWidth,h=card.offsetHeight;let x=p.x-w/2,y=p.y-h-16;if(y<6)y=p.y+16;x=Math.max(6+leftInset(),Math.min(W-w-6,x));card.style.left=x+'px';card.style.top=y+'px'}
+function leftInset(){const el=innerWidth>720&&document.querySelector('.panel.left:not(.hidden)');return el?el.getBoundingClientRect().right:0} // keep cards and focused plants clear of an open side panel
+card.addEventListener('click',e=>{const t=e.target.closest('[data-x],[data-view],[data-pick]');if(!t)return;if(t.dataset.x)closeCard();else if(t.dataset.view)openDossier(+t.dataset.view);else select(+t.dataset.pick,false)});
+
+// ---------- dossier
+const chunks={},waiting={};
+window.WM_D=(c,recs)=>{chunks[c]=recs;(waiting[c]||[]).forEach(f=>f());delete waiting[c]};
+function loadDetail(i,cb){const c=i>>8;if(chunks[c])return cb(chunks[c][i&255]);(waiting[c]=waiting[c]||[]).push(()=>cb(chunks[c][i&255]));if(waiting[c].length===1){const s=document.createElement('script');s.src='data/d/'+c+'.js';document.head.appendChild(s)}}
+function bars(rows,cur,color){const mx=Math.max(...rows.map(r=>r[1]),1);return rows.map(r=>`<div class="bar"><span>${r[0]}</span><span class="amt">${money(r[1],cur)}</span><i><b style="width:${Math.max(2,100*r[1]/mx)}%;background:${r[2]||color||'#4ea8ff'}"></b></i></div>`).join('')}
+const CI={};CATS.forEach((c,i)=>CI[c[0]]=i);
+function openDossier(i){const el=$('#dos');el.classList.remove('hidden');card.style.display='none';cardAt=-1;el.innerHTML='<div class="phead"><h2>Loading…</h2><button class="x" data-close="dos">×</button></div>';S.sel=i;
+ loadDetail(i,d=>{detail=d;const cur=B.cur[i],c=CATS[B.c[i]],g=B.g[i];const ad=d.addr||[];
+  const uk=!!cur,pcur=d.prog_cur==='USD'?0:cur;
+  const siteBars=(rows,c,raw)=>bars(rows.map(s=>[`<button class="link" data-ll="${s[4]},${s[5]}">${esc([raw?s[0]:title(s[0]),s[1]].filter(Boolean).join(', '))}${s[2]&&s[2]!=='USA'?' · '+esc(s[2]):''}</button>${s[6]?` <small style="color:${CATS[CI[s[6]]][2]}">${esc(CATS[CI[s[6]]][1])}</small>`:''}`,s[3]]),c,'#e6edf3');
+  const flags=(d.flags||[]).map(f=>({maker:'Registered as a manufacturer',foreign_owned:'Foreign-owned',nonprofit:'Non-profit',edu:'University / education',ffrdc:'Federal research centre',gov:'Government body'}[f])).filter(Boolean);
+  if(d.trade)flags.unshift('Registered trade: '+esc(d.trade));if(d.status&&d.status!=='Active')flags.push(esc(d.status));
+  const headMoney=uk?(d.payments?`<div class="big" style="margin-top:6px">${money(d.total,1)}</div><div class="sub">paid by the Ministry of Defence, January 2021 – March 2026 · ${num(d.payments)} payment${d.payments===1?'':'s'} over £25,000</div>`:`<div class="sub" style="margin-top:6px">No Ministry of Defence payment over £25,000 found under its name (January 2021 – March 2026).</div>`)
+    +(d.fy&&Object.keys(d.fy).length?`<div class="sub" style="margin-top:4px">${Object.entries(d.fy).map(([y,v])=>`${y}${y==='2026'?' (to March)':''} ${money(v,1)}`).join(' · ')}</div>`:'')
+    +(d.awarded>0?`<div class="sub" style="margin-top:6px">Contract award notices, 2021–2026: <b style="color:#e6edf3">${money(d.awarded,1)}</b> on ${num(d.awards)} notice${d.awards===1?'':'s'} — a promised value, not money paid.</div>`:'')
+    +(d.pentagon?(d.pentagon[0]>0?`<div class="big" style="margin-top:8px">${money(d.pentagon[0],0)}</div><div class="sub">obligated by the US Department of Defense, FY2024–FY2026</div>`:`<div class="sub" style="margin-top:6px">US Department of Defense, FY2024–FY2026: ${money(d.pentagon[0],0)} net (more taken back than added).</div>`):'')
+   :`<div class="big" style="margin-top:6px">${money(d.total,cur)}</div><div class="sub">obligated by the US Department of Defense, FY2024–FY2026${d.awards?` · ${num(d.awards)} contracts`:''}</div>`;
+  const sib=g>=0?[...Array(N).keys()].filter(j=>B.g[j]===g&&j!==i).slice(0,400):[];
+  el.innerHTML=`<div class="phead"><h2>${esc(title(d.name))}</h2><button class="x" data-close="dos">×</button></div><div class="pbody">
+  <div class="sec"><div class="chip"><i class="dot" style="background:${c[2]}"></i><b>${esc(c[1])}</b></div>
+   ${headMoney}
+   ${d.fy&&!uk?`<div class="sub" style="margin-top:4px">${Object.entries(d.fy).map(([y,v])=>`FY${y.slice(2)} ${money(v,cur)}`).join(' · ')}</div>`:''}
+   <div style="margin-top:8px">${flags.map(f=>`<span class="tag">${f}</span>`).join('')}</div></div>
+  <div class="sec"><h4>Identity</h4><div class="kv"><b>${esc(d.id_label||'ID')}</b><span>${esc(d.id)}</span>${d.cage?`<b>CAGE</b><span>${esc(d.cage)}</span>`:''}
+   <b>Address</b><span>${esc(title([ad[0],ad[1]].filter(Boolean).join(', ')))}${ad[2]?', '+esc(ad[2]):''} ${esc(ad[3]||'')}${B.k[i]===2?' · '+esc(ad[4]||''):''}${d.precision==='city'?' <small style="color:#8b99a8">(dot at city centre)</small>':!d.precision&&d.lat==null?' <small style="color:#8b99a8">(not on map yet)</small>':''}</span>
+   ${d.dot&&d.dot[0].replace(/\s/g,'')!==(ad[3]||'').replace(/\s/g,'')?`<b>On the map</b><span>at ${esc([d.dot[1],d.dot[0]].filter(Boolean).join(', '))}, the site the MOD pays most <small style="color:#8b99a8">(the address above is its registered office)</small></span>`:''}
+   ${d.naics&&d.naics[1]?`<b>Industry</b><span>${esc(title(d.naics[1]))}</span>`:''}${d.sic?`<b>Trade</b><span>${esc(d.sic)}</span>`:''}${d.incorporated?`<b>Founded</b><span>${esc(d.incorporated)}</span>`:''}
+   ${d.first?`<b>${uk?'Notices':'Signed'}</b><span>${esc(d.first)} → ${esc(d.last)}</span>`:''}</div></div>
+  ${d.parent||sib.length?`<div class="sec"><h4>${uk?'Who controls it':'Parent and sister companies'}</h4>${d.parent?`<div style="margin-bottom:6px">${uk?(d.parent[1]===d.id?'Heads its own group':'Top of its ownership chain')+': ':'Parent: '}<b>${esc(title(d.parent[0]))}</b>${g>=0&&B.groups.m[g]>1?` — <button class="link" data-group="${g}">${B.groups.m[g]} companies on this map${B.groups.t[g]>0?', '+money(B.groups.t[g],0):''} →</button>`:''}</div>`:''}
+   ${sib.slice(0,8).map(j=>`<div class="row" data-co="${j}" style="padding:5px 0"><i class="dot" style="background:${CATS[B.c[j]][2]}"></i><div class="nm"><div>${esc(title(B.n[j]))}</div><small>${esc(B.rg[B.r[j]])} · ${esc(CATS[B.c[j]][1])}</small></div><span class="amt">${amt(j)}</span></div>`).join('')}</div>`:''}
+  ${d.people&&d.people.length&&uk?`<div class="sec"><h4>People with significant control</h4>${d.people.map(p=>`<div class="bar"><span>${esc(title(p[0]))}</span><span class="amt" style="color:#8b99a8">${esc(p[3]||'')}${p[2]?' · since '+esc(p[2]):''}</span></div>`).join('')}<div class="sub">From the Companies House register. Companies inside a larger group usually list their parent company here instead of a person.</div></div>`:''}
+  ${d.programs&&d.programs.length?`<div class="sec"><h4>Weapon programs named on its ${uk?'Pentagon ':''}contracts</h4>${bars(d.programs.map(p=>[`<button class="link" data-prog="${esc(p[0])}">${esc(p[1])}</button>`,p[2]]),pcur,'#ff4d6d')}</div>`:''}
+  ${d.pay_types&&d.pay_types.length?`<div class="sec"><h4>What the MOD paid it for</h4>${bars(d.pay_types.map(p=>[esc(p[0]),p[1]]),1,'#94a3b8')}<div class="sub">The MOD's own accounting label on each payment.</div></div>`:''}
+  ${uk&&d.sites&&d.sites.length?`<div class="sec"><h4>Where the MOD pays it${d.n_sites>d.sites.length?` (top ${d.sites.length} of ${d.n_sites} places)`:''}</h4>${siteBars(d.sites,1,true)}<div class="sub">White rings on the map. The supplier's site postcode on each payment: the plant or office that bills the MOD, which is not always where the work is done.</div></div>`:''}
+  ${d.cats&&d.cats.length?`<div class="sec"><h4>${uk?'What its award notices cover':'What the Pentagon buys from it'}</h4>${bars(d.cats.map(k=>[esc(CATS[CI[k[0]]][1]),k[1],CATS[CI[k[0]]][2]]),cur)}
+   ${d.products&&d.products.length?`<h4 style="margin-top:12px">${uk?'Top contract subjects':'Top product and service codes'}</h4>${bars(d.products.map(p=>[`<span title="${esc(p[0])}">${esc(title(p[1]))} <small style="color:#8b99a8">${esc(p[0])}</small></span>`,p[2]]),cur,'#94a3b8')}`:''}</div>`:''}
+  ${d.notices&&d.notices.length?`<div class="sec"><h4>Largest MOD award notices</h4>${d.notices.map(n=>`<div class="bar"><span>${esc(n[0])}<br><small style="color:#8b99a8">${esc(n[2])}${n[3]>1?` · shared evenly among ${n[3]} suppliers`:''}</small></span><span class="amt">${money(n[1],1)}</span></div>`).join('')}</div>`:''}
+  ${d.us_cats&&d.us_cats.length?`<div class="sec"><h4>What the Pentagon buys from it</h4>${bars(d.us_cats.map(k=>[esc(CATS[CI[k[0]]][1]),k[1],CATS[CI[k[0]]][2]]),0)}
+   ${d.us_products&&d.us_products.length?`<h4 style="margin-top:12px">Top product and service codes</h4>${bars(d.us_products.map(p=>[`<span title="${esc(p[0])}">${esc(title(p[1]))} <small style="color:#8b99a8">${esc(p[0])}</small></span>`,p[2]]),0,'#94a3b8')}`:''}</div>`:''}
+  ${!uk&&d.sites&&d.sites.length?`<div class="sec"><h4>Where the work is done${d.n_sites>d.sites.length?` (top ${d.sites.length} of ${d.n_sites} places)`:''}</h4>${siteBars(d.sites,0)}<div class="sub">White rings on the map. Place of performance as reported on each contract.</div></div>`:''}
+  ${d.us_sites&&d.us_sites.length?`<div class="sec"><h4>Where the Pentagon work is done${d.n_us_sites>d.us_sites.length?` (top ${d.us_sites.length} of ${d.n_us_sites} places)`:''}</h4>${siteBars(d.us_sites,0)}<div class="sub">White rings on the map. Place of performance as reported on each US contract.</div></div>`:''}
+  ${d.people&&d.people.length&&!uk?`<div class="sec"><h4>Named executives</h4>${d.people.map(p=>`<div class="bar"><span>${esc(title(p[0]))}</span><span class="amt">${p[1]?money(p[1],cur)+' / yr':''}</span></div>`).join('')}<div class="sub">Top-paid officers the company disclosed to the government${d.people[0][2]?', '+esc(d.people[0][2]):''}.</div></div>`:''}
+  <div class="sec sub">Source: ${esc(SRC[d.src]||d.src||'')}. <button class="link" data-json="${i}">Download this record (JSON)</button></div></div>`;
+  redraw()})}
+$('#dos').addEventListener('click',e=>{const t=e.target.closest('[data-close],[data-co],[data-group],[data-prog],[data-ll],[data-json]');if(!t)return;
+ if(t.dataset.close){$('#dos').classList.add('hidden');detail=null;redraw()}
+ else if(t.dataset.co){select(+t.dataset.co,true);openDossier(+t.dataset.co)}
+ else if(t.dataset.group)focusGroup(+t.dataset.group)
+ else if(t.dataset.prog){const k=B.programs.c.indexOf(t.dataset.prog);if(k>=0)focusProg(k)}
+ else if(t.dataset.ll){const[a,b]=t.dataset.ll.split(',').map(Number);if(!isNaN(a))map.setView([a,b],11)}
+ else if(t.dataset.json)save(JSON.stringify(detail,null,1),(detail.id||'company')+'.json','application/json')});
+
+// ---------- focus (a group, a weapon program, a search)
+function setFocus(f){S.focus=f;const el=$('#focus');if(!f){el.style.display='none'}else{el.innerHTML=esc(f.label)+' <button title="Clear">×</button>';el.style.display='block';
+  let x0=1,x1=0,y0=90,y1=-90,x0l=180,x1l=-180,n=0;for(const i of f.set){if(!HAS[i])continue;n++;y0=Math.min(y0,B.la[i]);y1=Math.max(y1,B.la[i]);x0l=Math.min(x0l,B.lo[i]);x1l=Math.max(x1l,B.lo[i])}
+  const wide=innerWidth>720,pl=wide&&!$('#dir').classList.contains('hidden')?450:70,prr=wide&&!$('#dos').classList.contains('hidden')?450:70;
+  if(n)map.fitBounds([[y0,x0l],[y1,x1l]],{paddingTopLeft:[pl,70],paddingBottomRight:[prr,70],maxZoom:11})}
+ card.style.display='none';cardAt=-1;S.limit=200;legend();renderDir();stats();redraw()}
+$('#focus').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')setFocus(null)});
+function focusGroup(g){const s=new Set();for(let i=0;i<N;i++)if(B.g[i]===g)s.add(i);setFocus({label:'Group: '+title(B.groups.n[g])+' — '+s.size+' companies',set:s})}
+function focusProg(k){setFocus({label:'Weapon program: '+B.programs.n[k]+' — '+B.programs.mi[k].length+' companies',set:new Set(B.programs.mi[k])})}
+
+// ---------- legend
+function legend(){const cnt=new Uint32Array(NC);for(let i=0;i<N;i++)if((S.k<0||B.k[i]===S.k)&&(!S.focus||S.focus.set.has(i)))cnt[B.c[i]]++;
+ $('#lgBody').innerHTML='<div class="quick"><button data-q="all">All</button><button data-q="core">Weapons &amp; industry</button><button data-q="none">None</button></div>'+CATS.map((c,i)=>`<div class="lg${S.cats.has(i)?'':' off'}" data-c="${i}"><i class="dot" style="background:${c[2]}"></i>${esc(c[1])}<span class="c">${num(cnt[i])}</span></div>`).join('')}
+$('#lgBody').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),c=e.target.closest('[data-c]');
+ if(q){S.cats=new Set(CATS.map((c,i)=>i).filter(i=>q.dataset.q==='all'||(q.dataset.q==='core'&&CATS[i][3])))}
+ else if(c){const i=+c.dataset.c;S.cats.has(i)?S.cats.delete(i):S.cats.add(i)}else return;S.limit=200;legend();renderDir();redraw();stats()});
+
+// ---------- directory
+let PEOPLE=null;window.WM_PEOPLE=p=>{PEOPLE=p;renderDir()};
+function renderDir(){if($('#dir').classList.contains('hidden'))return;const body=$('#dirBody'),q=S.dq.trim().toUpperCase();let h='',n=0,more=false;
+ if(S.tab==='co'){for(let i=0;i<N;i++){if(!pass(i)||(q&&!B.n[i].includes(q)))continue;if(n>=S.limit){more=true;break}n++;
+   h+=`<div class="row" data-co="${i}"><i class="dot" style="background:${CATS[B.c[i]][2]}"></i><div class="nm"><div>${esc(title(B.n[i]))}</div><small>${esc(B.rg[B.r[i]])} · ${esc(CATS[B.c[i]][1])}${HAS[i]?'':' · not on map'}</small></div><span class="amt">${amt(i)}</span></div>`}}
+ else if(S.tab==='gr'){const G=B.groups;for(let g=0;g<G.n.length;g++){if(G.m[g]<2||(q&&!G.n[g].toUpperCase().includes(q)))continue;if(n>=S.limit){more=true;break}n++;
+   h+=`<div class="row" data-group="${g}"><div class="nm"><div>${esc(title(G.n[g]))}</div><small>${G.m[g]} companies</small></div><span class="amt">${G.t[g]>0?money(G.t[g],0):'—'}</span></div>`}}
+ else if(S.tab==='pg'){const P=B.programs;for(let k=0;k<P.n.length;k++){if(q&&!P.n[k].toUpperCase().includes(q))continue;if(n>=S.limit){more=true;break}n++;
+   h+=`<div class="row" data-prog="${k}"><div class="nm"><div>${esc(P.n[k])}</div><small>${P.mi[k].length} compan${P.mi[k].length===1?'y':'ies'} · lead: ${esc(title(B.n[P.mi[k][0]]))}</small></div><span class="amt">${money(P.t[k],P.cur[k])}</span></div>`}}
+ else{if(!PEOPLE){if(!renderDir.asked){renderDir.asked=1;const s=document.createElement('script');s.src='data/people.js';document.head.appendChild(s)}body.innerHTML='<div class="sec sub">Loading…</div>';return}
+  for(const p of PEOPLE){if(q&&!p[0].includes(q)&&!B.n[p[1]].includes(q))continue;if(n>=S.limit){more=true;break}n++;
+   h+=`<div class="row" data-co="${p[1]}"><div class="nm"><div>${esc(title(p[0]))}</div><small>${esc(title(B.n[p[1]]))}${p[3]?' · '+esc(p[3]):''}</small></div><span class="amt">${p[2]?money(p[2],B.cur[p[1]]):''}</span></div>`}}
+ body.innerHTML=(h||'<div class="sec sub">Nothing matches.</div>')+(more?'<button class="more" data-more="1">Show more</button>':'')}
+$('#dirBody').addEventListener('click',e=>{const t=e.target.closest('[data-co],[data-group],[data-prog],[data-more]');if(!t)return;
+ if(t.dataset.more){S.limit+=300;renderDir()}else if(t.dataset.co){const i=+t.dataset.co;if(innerWidth<=720)$('#dir').classList.add('hidden');select(i,true);openDossier(i)}
+ else if(t.dataset.group){if(innerWidth<=720)$('#dir').classList.add('hidden');focusGroup(+t.dataset.group)}else{if(innerWidth<=720)$('#dir').classList.add('hidden');focusProg(+t.dataset.prog)}});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;S.limit=200;S.dq='';$('#dq').value='';[...$('#tabs').children].forEach(x=>x.classList.toggle('on',x===b));renderDir()});
+$('#dq').addEventListener('input',e=>{S.dq=e.target.value;S.limit=200;renderDir()});
+$('#bDir').onclick=()=>{$('#dir').classList.toggle('hidden');if(!$('#dir').classList.contains('hidden')&&chkOn()){$('#chk').classList.add('hidden');CK.w=-1;if(cardPlant>=0)closeCard();redraw()}renderDir()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-close="dir"]');if(t)$('#dir').classList.add('hidden')});
+$('#country').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.k=+b.dataset.k;[...$('#country').children].forEach(x=>x.classList.toggle('on',x===b));S.limit=200;legend();renderDir();redraw();stats();
+ if(S.k===1)map.setView([54.2,-2.6],6);else if(S.k===0)map.setView([39.5,-96],4)});
+
+// ---------- search
+const hits=$('#hits');let hitList=[];
+$('#q').addEventListener('input',e=>{const q=e.target.value.trim().toUpperCase();hitList=[];if(q.length<2){hits.style.display='none';return}
+ for(let i=0;i<N&&hitList.length<40;i++)if(B.n[i].includes(q)||B.u[i]===q||B.cg[i]===q)hitList.push(i);
+ hits.innerHTML=hitList.map(i=>`<div class="row" data-co="${i}"><i class="dot" style="background:${CATS[B.c[i]][2]}"></i><div class="nm"><div>${esc(title(B.n[i]))}</div><small>${esc(B.rg[B.r[i]])} · ${esc(B.u[i])}</small></div><span class="amt">${amt(i)}</span></div>`).join('')||'<div class="sec sub">No company matches.</div>';hits.style.display='block'});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim().toUpperCase();if(q.length<2)return;const s=new Set();for(let i=0;i<N;i++)if(B.n[i].includes(q))s.add(i);hits.style.display='none';if(s.size)setFocus({label:'Search: “'+e.target.value.trim()+'” — '+s.size+' companies',set:s})}if(e.key==='Escape')hits.style.display='none'});
+hits.addEventListener('click',e=>{const t=e.target.closest('[data-co]');if(!t)return;hits.style.display='none';const i=+t.dataset.co;if(!S.cats.has(B.c[i])){S.cats.add(B.c[i]);legend()}select(i,true);openDossier(i)});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))hits.style.display='none'});
+
+// ---------- export
+function save(text,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$('#bExp').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=['name,id_type,id,cage,country,region,category,amount,currency,period,pentagon_usd_fy2024_2026,mod_award_notices_gbp_2021_2026,group,latitude,longitude,location_precision,registered_manufacturer,named_weapon_programs'];
+ for(let i=0;i<N;i++){if(!pass(i))continue;rows.push([q(B.n[i]),B.cur[i]?'UK company number':'UEI',B.u[i],B.cg[i],q(KN[B.k[i]]),q(B.rg[B.r[i]]),q(CATS[B.c[i]][1]),B.t[i],B.cur[i]?'GBP':'USD',B.cur[i]?'MOD payments over 25000 GBP Jan 2021-Mar 2026':'FY2024-FY2026',B.cur[i]?(PX[i]||''):B.t[i],B.cur[i]?(AW[i]||''):'',q(B.g[i]>=0?B.groups.n[B.g[i]]:''),B.la[i]??'',B.lo[i]??'',['none','city centre','address'][B.pr[i]],B.f[i]&1?'yes':'',B.f[i]&128?'yes':''].join(','))}
+ save('﻿'+rows.join('\r\n'),'west-map-'+(S.focus?'selection':'companies')+'-'+(rows.length-1)+'.csv','text/csv')};
+
+// ---------- stats + about
+function stats(){let n=0,m=0,us=0,uk=0,wp=0,mk=0;for(let i=0;i<N;i++){if(!pass(i))continue;n++;if(HAS[i])m++;if(B.cur[i]){uk+=B.t[i];us+=PX[i]||0}else us+=B.t[i];if(B.f[i]&128)wp++;if(B.f[i]&1)mk++}
+ const M=B.meta,gr=B.groups.m.filter(x=>x>1).length;
+ $('#stats').innerHTML=`<div><b>${num(n)}</b><span>companies</span></div><div><b>${num(m)}</b><span>on the map</span></div><div><b>${money(us,0)}</b><span>Pentagon contracts FY24–26</span></div>${uk?`<div><b>${money(uk,1)}</b><span>paid by the MOD 2021–Mar 26</span></div>`:''}<div><b>${num(wp)}</b><span>on named weapon programs</span></div><div><b>${num(B.programs.n.length)}</b><span>weapon programs</span></div><div><b>${num(gr)}</b><span>parent groups</span></div><div><b>${num(mk)}</b><span>registered manufacturers</span></div><div><b>${num(M.people)}</b><span>named executives and owners</span></div>`}
+$('#bAbout').onclick=()=>{const M=B.meta;$('#aboutBody').innerHTML=`<h2>Western defence-industrial map</h2>
+ <p><b>United States</b> — every company the Department of Defense signed a contract action with in fiscal years 2024–2026, placed at its reported address and coloured by what was bought from it.</p>
+ <p><b>United Kingdom</b> — ${num(M.by_country[1])} companies from the Companies House register: ${num(M.uk_paid||0)} the Ministry of Defence paid more than £25,000 at a time between January 2021 and March 2026, ${num(M.uk_award||0)} named as supplier on an MOD contract award notice since 2021, ${num(M.uk_trade||0)} whose registered trade is weapons, explosives, military vehicles, aircraft, shipbuilding or defence activities, and ${num(M.uk_pentagon||0)} that sell to the Pentagon. A company the MOD pays sits at the site it is paid most (${num(M.uk_sited||0)} companies); the rest sit at their registered office.</p>
+ <ul><li><b>UK money</b> — the headline figure is what the MOD paid, from its monthly lists of payments over £25,000. ${M.uk_pay&&M.uk_pay.paid_gbp?`Of £${(M.uk_pay.paid_gbp/1e9).toFixed(1)}bn published, £${(M.uk_pay.paid_matched_gbp/1e9).toFixed(1)}bn is matched to a company here. Most of the rest went to payees that are not British companies: the United States government, the European arms agency OCCAR, foreign firms paid directly, and public bodies; ${money(M.uk_pay.unmatched_british_form_gbp||0,1)} went to names ending Limited or plc that match no company on the register. A further ${money(M.uk_pay.card_settlements_left_out_gbp,1)} of procurement-card bills settled with the bank is left out.`:''} The value on award notices is shown beside it as a promise, not as money.</li>
+ <li><b>Category</b> — US: the product and service codes on its contracts, weighted by dollars. UK: the subject codes on its MOD award notices; for money no notice explains, the accounting label on the payment, the company's registered trade, then the part of the MOD that paid; and what the Pentagon bought from it. The largest share sets the colour.</li>
+ <li><b>Weapon programs</b> — the acquisition-program field on each US contract action (F-35, SSN 774, AMRAAM…). ${num(M.with_programs)} companies carry at least one. UK notices name no programme.</li>
+ <li><b>Groups</b> — US: the ultimate parent each company reported to the government. UK: the company at the top of the chain of controlling companies in the Companies House ownership register. A British subsidiary and its American parent fall into one group when the names agree.</li>
+ <li><b>Where the work is done</b> — place of performance on each US contract, and for the UK the supplier's site postcode on each MOD payment, shown as white rings when a company is open.</li>
+ <li><b>People</b> — US: the top-paid officers a company disclosed in its government registration. UK: the persons with significant control on the Companies House register (${num(M.uk_people||0)} names).</li>
+ <li><b>Circles with numbers</b> — several companies close together; the coloured ring shows how the contract money there splits by category.</li>
+ <li><b>Dots</b> — ${num(M.located)} of ${num(M.n)} companies are on the map. Faded dots sit at the city centre because the street address did not match. Dot size follows money: Pentagon obligations in the US, MOD payments in the UK. A UK company with neither is the smallest size.</li></ul>
+ <p><b>Read the UK money with care:</b> the MOD publishes only payments over £25,000, and its lists plainly leave out much of the largest programmes: the missile maker MBDA UK shows £142m and the submarine builder BAE Systems Marine £61m over five years. What is published also shifts from year to year: the warhead maker AWE shows £1m in 2024 and £1.85bn in 2025. Treat a company's total as a floor. Money goes to the company that billed, not to its subcontractors. Award-notice values are split evenly when a notice names several suppliers, and framework ceilings inflate some of them.</p>
+ <p><b>Chokepoints</b> (⚠ button) — for the missiles and rounds the US and UK fire most, every plant named in public from the chemical to the finished round: the Army's own 155mm supplier slides, the first-tier subcontracts primes report to USAspending, Pentagon contract text that names a chemical (nitroguanidine, TNT, Dechlorane Plus…), and the cited reports. A step with one producing plant is marked; if that plant stops, the weapon stops. The trace is only as deep as the public record: sub-tier suppliers that no contract, subcontract report or publication names are missing, and the UK withholds where its explosives and propellant come from.</p>
+ <p><b>Not here yet:</b> UK directors and job titles; subcontractors below the prime beyond the weapons in Chokepoints; UK payments before 2021.</p>
+ <p class="sub">Sources: USAspending DoD contract archives FY2024, FY2025, FY2026; US Census geocoder; MOD spending over £25,000, January 2021 – March 2026 (GOV.UK); Companies House company and ownership registers, 6 December 2026; Contracts Finder award notices; postcodes.io; OpenStreetMap base map. Built ${esc(M.built)}.</p><button class="btn" id="aboutX">Close</button>`;$('#about').style.display='flex'};
+$('#about').addEventListener('click',e=>{if(e.target.id==='about'||e.target.id==='aboutX')$('#about').style.display='none'});
+
+// ---------- chokepoints: the plants each weapon passes through, from chemical to finished round
+let CH=null,cardPlant=-1,chainDots=[];const CK={w:-1,tab:'w'};
+const UIX=new Map();for(let i=0;i<N;i++)UIX.set(B.u[i],i);
+const KIND={chem:['#f5a623','chemical or explosive'],part:['#4ea8ff','component: propellant, motor, warhead, shell'],final:['#e6edf3','final assembly or filling']},KR={chem:0,part:1,final:2};
+const CN={US:'United States',GB:'United Kingdom',DE:'Germany',PL:'Poland',IN:'India',AU:'Australia',CA:'Canada',CZ:'Czechia',FR:'France',CN:'China',NO:'Norway',SE:'Sweden',KR:'South Korea'};
+const chkOn=()=>!$('#chk').classList.contains('hidden');
+window.WM_CHAIN=c=>{CH=c;const at=new Map();
+ CH.mx=CH.plants.map((p,i)=>{if(p.la==null)return null;const s=Math.sin(p.la*Math.PI/180),m=[(p.lo+180)/360,.5-Math.log((1+s)/(1-s))/(4*Math.PI),0,1],k=p.la.toFixed(3)+','+p.lo.toFixed(3);(at.get(k)||at.set(k,[]).get(k)).push(m);return m});
+ for(const g of at.values())g.forEach((m,j)=>{m[2]=j;m[3]=g.length});renderChk();redraw()};
+function loadChain(){if(CH||loadChain.asked)return;loadChain.asked=1;const s=document.createElement('script');s.src='data/chain.js';document.head.appendChild(s)}
+const where=p=>{const c=CN[p.country]||p.country;return esc(p.place)+(p.country==='US'||p.country==='GB'||p.place.includes(c)?'':', '+esc(c))};
+const cap=s=>{s=String(s||'').replace(/\s+/g,' ');s=s.length>150?s.slice(0,147)+'…':s;return s.charAt(0)+s.slice(1).toLowerCase()};
+function evHtml(e){
+ if(e.t==='p'){const s=CH.sources[e.s];let host='';try{host=new URL(s[0]).hostname.replace(/^www\./,'')}catch(_){}return `<div class="ev">${esc(s[1])} — <a href="${esc(s[0])}" target="_blank" rel="noopener">${esc(host)}</a></div>`}
+ if(e.t==='c'){const t=e.top[0];return `<div class="ev"><b>${esc(e.says)}</b>: ${e.usd?money(e.usd,0)+' over ':''}${num(e.n)} contract action${e.n>1?'s':''}${e.usd?'':' (no money recorded on them)'}, FY2024–26${t?`. ${e.usd?'Largest':'One'}, ${esc(t.id)}${t.usd?` (${money(t.usd,0)})`:''}: “${esc(cap(t.text))}”`:''}</div>`}
+ if(e.t==='s')return `<div class="ev"><b>Subcontract from ${esc(title(e.prime))}</b>${e.n>1?`, ${e.n} reported`:''}: largest ${money(e.big,0)}, ${esc(e.date||'')}: “${esc(cap(e.text))}”${e.place?` · ${esc(title(e.place))}`:''}</div>`;return ''}
+const live=s=>s.plants.find(r=>r.status==='producing');
+const lc=s=>/^[A-Z][a-z]+(?! ?\d)\b/.test(s)&&!/[A-Z]/.test(s.split('(')[0].slice(1))?s.charAt(0).toLowerCase()+s.slice(1):s; // lower a plain first word; keep HTPB, M6, Mk 72, Dechlorane Plus
+function renderChk(){if(!chkOn())return;const body=$('#chkBody');if(!CH){body.innerHTML='<div class="sec sub">Loading…</div>';return}
+ if(CK.tab==='p')return renderRank(body);
+ if(CK.w>=0)return renderWeapon(body,CK.w);
+ let h=`<div class="sec sub">Every plant each weapon passes through, from chemical to finished round, as far as the public record goes. <span class="only">ONLY PLANT</span> marks a step with a single producing plant: if it stops, the weapon stops.<div style="margin-top:7px">${Object.values(KIND).map(k=>`<span style="white-space:nowrap;margin-right:10px"><i class="kind" style="background:${k[0]}"></i> ${k[1]}</span>`).join('')}</div></div>`;
+ for(const k of [0,1]){if(S.k>=0&&S.k!==k)continue;h+=`<div class="sec" style="padding-bottom:4px"><h4>${k?'United Kingdom':'United States'}</h4></div>`;
+  CH.weapons.forEach((w,wi)=>{if(w.k!==k)return;const sg=w.steps.filter(s=>s.single&&s.kind!=='final'),ab=w.steps.filter(s=>s.abroad),no=w.steps.filter(s=>s.none);
+   const names=[...new Set(sg.map(s=>CH.plants[live(s).p].name))];
+   h+=`<div class="row" data-w="${wi}"><div class="nm"><div>${esc(w.label)}</div><small>${sg.length?`Only one plant for: ${esc(sg.map(s=>lc(s.label.replace(/ \(.*\)$/,''))).join(', '))} — ${esc(names.join(', '))}`:'No single-plant step found below final assembly'}${ab.length?` · ${ab.length} step${ab.length>1?'s':''} made only abroad`:''}${no.length?` · ${no.length} source${no.length>1?'s':''} not public`:''}</small></div><span class="amt" style="color:${sg.length?'#ff8a80':'#8b99a8'};font-weight:700">${sg.length||''}</span></div>`})}
+ body.innerHTML=h}
+function renderWeapon(body,wi){const w=CH.weapons[wi];
+ const singles=w.steps.filter(s=>s.single).map(s=>[CH.plants[live(s).p],s]);
+ let h=`<div class="sec"><button class="link" data-back="1">← All weapons</button><div class="big" style="margin-top:6px">${esc(w.label)}</div>${w.sub?`<div class="sub">${esc(w.sub)}</div>`:''}`;
+ if(singles.length)h+=`<div class="halts">If any one of these stops, production stops: ${singles.map(([p,s])=>`<b>${esc(p.name)}</b> (${where(p)}) for ${esc(lc(s.label))}`).join('; ')}.</div>`;
+ const ab=w.steps.filter(s=>s.abroad),no=w.steps.filter(s=>s.none);
+ if(ab.length)h+=`<div class="sub" style="margin-top:6px">Made only abroad: ${ab.map(s=>esc(lc(s.label))).join('; ')}.</div>`;
+ if(no.length)h+=`<div class="sub" style="margin-top:4px">No producing plant named in public: ${no.map(s=>esc(lc(s.label))).join('; ')}.</div>`;
+ h+='</div>';
+ for(const s of w.steps){h+=`<div class="step"><h5><i class="kind" style="background:${KIND[s.kind][0]}"></i>${esc(s.label)}${s.single?' <span class="only">ONLY PLANT</span>':''}${s.abroad?' <span class="abroad">ABROAD</span>':''}</h5>`;
+  if(!s.plants.length)h+=`<div class="sub">No plant named in the public record.</div>`;
+  for(const r of s.plants){const p=CH.plants[r.p];h+=`<div class="pl"><button class="link who" data-pl="${r.p}">${esc(p.name)}</button>${r.status!=='producing'?` <span class="plan">${esc(r.status)}</span>`:''}${r.role?` <small class="where">(${esc(r.role)})</small>`:''}<div class="where">${esc(p.op)} · ${where(p)}</div>${r.ev.map(evHtml).join('')}</div>`}
+  if(s.note)h+=`<div class="ev" style="margin-left:0">${esc(s.note)}</div>`;h+=s.ev.map(evHtml).join('');h+='</div>'}
+ h+=`<div class="sec sub">${esc(CH.about)} Built ${esc(CH.built)}.</div>`;
+ body.innerHTML=h;body.scrollTop=0}
+function renderRank(body){let h=`<div class="sec sub">Plants that are the only producing plant for a step of at least one weapon on this list. Number = weapons it would halt. Final assembly at the prime contractor's own plant counts too.</div>`;
+ for(const [pi,hs] of CH.rank){const p=CH.plants[pi],ws=[...new Set(hs.map(x=>x[0]))];if(S.k>=0&&!ws.some(wi=>CH.weapons[wi].k===S.k))continue;const s0=CH.weapons[hs[0][0]].steps[hs[0][1]];
+  h+=`<div class="row" data-pl="${pi}"><i class="kind" style="background:${KIND[s0.kind][0]}"></i><div class="nm"><div>${esc(p.name)}</div><small>${where(p)} · ${hs.map(([wi,si])=>esc(CH.weapons[wi].label)+': '+esc(lc(CH.weapons[wi].steps[si].label))).join(' · ')}</small></div><span class="amt" style="color:#ff8a80;font-weight:700">${ws.length}</span></div>`}
+ body.innerHTML=h}
+function plantCard(pi,fly){if(!CH)return;const p=CH.plants[pi];cardPlant=pi;cardAt=-1;S.sel=-1;
+ const uses=[];CH.weapons.forEach(w=>w.steps.forEach(s=>{const r=s.plants.find(r=>r.p===pi);if(r)uses.push([w,s,r])}));
+ const ci=p.u?UIX.get(p.u):undefined;
+ card.innerHTML=`<button class="x" data-x="card">×</button><h3>${esc(p.name)}</h3><div class="sub">${esc(p.op)} · ${where(p)}${p.status!=='producing'?' · '+esc(p.status):''}</div>
+ <div style="margin-top:7px;font-size:12.5px">${uses.map(([w,s,r])=>`<div style="margin:3px 0">${s.single&&r.status==='producing'?'<span class="only">ONLY</span> ':''}${esc(w.label)}: ${esc(lc(s.label))}${r.status!=='producing'?' ('+esc(r.status)+')':''}</div>`).join('')}</div>
+ ${p.note?`<div class="sub" style="margin-top:6px">${esc(p.note)}</div>`:''}
+ ${ci!==undefined?`<button class="view" data-view="${ci}">Company record →</button>`:''}`;
+ card.style.display='block';if(fly&&p.la!=null){map.setView([p.la,p.lo],Math.max(map.getZoom(),7),{animate:false});const li=leftInset();if(li)map.panBy([-li/2,0],{animate:false})}placeCard();redraw()}
+function chainXY(pi,sc,ox,oy){const m=CH.mx[pi];if(!m)return null;let x=m[0]*sc-ox,y=m[1]*sc-oy;if(m[3]>1){const a=2*Math.PI*m[2]/m[3]-Math.PI/2;x+=13*Math.cos(a);y+=13*Math.sin(a)}return[x,y]}
+function drawChain(sc,ox,oy){ctx.fillStyle='#0b0f14c4';ctx.fillRect(0,0,W,H);chainDots=[];
+ const z=map.getZoom(),ws=CK.w>=0&&CK.tab==='w'?[CK.w]:CH.weapons.map((w,i)=>i).filter(i=>S.k<0||CH.weapons[i].k===S.k),role=new Map(),XY=pi=>chainXY(pi,sc,ox,oy);
+ ctx.lineWidth=1.4;
+ for(const wi of ws){const w=CH.weapons[wi];
+  for(const s of w.steps){for(const r of s.plants){const o=role.get(r.p)||{single:false,kind:s.kind,plan:true};if(s.single&&r.status==='producing')o.single=true;if(r.status==='producing')o.plan=false;if(KR[s.kind]>KR[o.kind])o.kind=s.kind;role.set(r.p,o)}
+   if(ws.length>1)continue;
+   for(const t of s.to)for(const a of s.plants){const A=XY(a.p);if(!A)continue;for(const b of w.steps[t].plants){const P=XY(b.p);if(!P||(A[0]===P[0]&&A[1]===P[1]))continue;const ok=a.status==='producing'&&b.status==='producing';
+     ctx.strokeStyle=(s.single?'#ff3b30':KIND[s.kind][0])+(ok?'d0':'60');ctx.setLineDash(ok?[]:[4,4]);const dx=P[0]-A[0],dy=P[1]-A[1];
+     ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.quadraticCurveTo((A[0]+P[0])/2-dy*.18,(A[1]+P[1])/2+dx*.18,P[0],P[1]);ctx.stroke()}}}}
+ ctx.setLineDash([]);ctx.font='600 11.5px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+ const lab=[],placed=[];
+ for(const [pi,o] of role){const P=XY(pi);if(!P||P[0]<-30||P[0]>W+30||P[1]<-30||P[1]>H+30)continue;const r=o.single?7:5,q=r*1.414;
+  ctx.save();ctx.translate(P[0],P[1]);ctx.rotate(Math.PI/4);ctx.globalAlpha=o.plan?.5:1;ctx.fillStyle=KIND[o.kind][0];ctx.fillRect(-q/2,-q/2,q,q);ctx.globalAlpha=1;ctx.lineWidth=o.single?2.5:1.2;ctx.strokeStyle=o.single?'#ff3b30':'#0b0f14';ctx.strokeRect(-q/2,-q/2,q,q);ctx.restore();
+  chainDots.push({pi,x:P[0],y:P[1],r:r+5});
+  if(ws.length===1||o.single||z>=6)lab.push([pi,o,P,r])}
+ // labels: the open plant, then single-plant steps, then producing, then planned; skip any that would overlap one already drawn
+ lab.sort((a,b)=>(b[0]===cardPlant)-(a[0]===cardPlant)||b[1].single-a[1].single||a[1].plan-b[1].plan);
+ for(const [pi,o,P,r] of lab){const t=CH.plants[pi].name,x=P[0]+r+5,bx=[x-2,P[1]-8,x+ctx.measureText(t).width+2,P[1]+8];
+  if(placed.some(b=>b[0]<bx[2]&&bx[0]<b[2]&&b[1]<bx[3]&&bx[1]<b[3]))continue;placed.push(bx);
+  ctx.lineWidth=3;ctx.strokeStyle='#0b0f14';ctx.strokeText(t,x,P[1]);ctx.fillStyle=o.single?'#ff8a80':o.plan?'#8b99a8':'#cbd5e1';ctx.fillText(t,x,P[1])}
+ if(cardPlant>=0){const P=XY(cardPlant);if(P){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(P[0],P[1],13,0,7);ctx.stroke()}}}
+function chainHit(p){if(!CH||!chkOn())return -1;let best=-1,bd=1e9;for(const d of chainDots){const q=Math.hypot(d.x-p.x,d.y-p.y);if(q<=d.r&&q<bd){bd=q;best=d.pi}}return best}
+function chainClick(p){const pi=chainHit(p);if(pi<0)return false;plantCard(pi,false);return true}
+function fitWeapon(wi){const w=CH.weapons[wi];let y0=90,y1=-90,x0=180,x1=-180,n=0;for(const s of w.steps)for(const r of s.plants){const p=CH.plants[r.p];if(p.la==null)continue;n++;y0=Math.min(y0,p.la);y1=Math.max(y1,p.la);x0=Math.min(x0,p.lo);x1=Math.max(x1,p.lo)}
+ if(!n)return;const wide=innerWidth>720;map.fitBounds([[y0,x0],[y1,x1]],{paddingTopLeft:[wide?450:40,70],paddingBottomRight:[wide?60:40,wide?70:innerHeight*.72+20],maxZoom:8})}
+$('#bChk').onclick=()=>{const el=$('#chk');el.classList.toggle('hidden');if(chkOn()){$('#dir').classList.add('hidden');loadChain();renderChk()}else{CK.w=-1;if(cardPlant>=0)closeCard()}redraw()};
+$('#chkBody').addEventListener('click',e=>{const t=e.target.closest('[data-w],[data-back],[data-pl]');if(!t)return;
+ if(t.dataset.back){CK.w=-1;renderChk();redraw();return}
+ if(t.dataset.w!==undefined){CK.w=+t.dataset.w;renderChk();fitWeapon(CK.w);redraw();return}
+ plantCard(+t.dataset.pl,true)});
+$('#ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CK.tab=b.dataset.t;[...$('#ctabs').children].forEach(x=>x.classList.toggle('on',x===b));renderChk();redraw()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-close="chk"]')){$('#chk').classList.add('hidden');CK.w=-1;if(cardPlant>=0)closeCard();redraw()}});
+$('#country').addEventListener('click',()=>renderChk());
+
+if(innerWidth<1100)$('#legend').open=false;
+window.WM={map,S,CK,hit,select,openDossier,plantCard,get dots(){return dots},get clus(){return clus},get chain(){return CH},get chainDots(){return chainDots}};
+size();legend();stats();draw();
+})();
+</script>
+</body>
+</html>
