@@ -28,7 +28,7 @@ p['policy_changes'] = [c for c in p.get('policy_changes', []) if c.get('paths') 
                '“clifford number has its OWN … repo and page”): the Western defence industry company by company, US '
                'Pentagon contract recipients FY2024–26 and UK companies the MOD paid January 2021 – March 2026, with the '
                'Chokepoints view tracing the plants behind each weapon. Built by west-map/assemble.py from public records into '
-               'west-map/dist and served at west-map/; %d files, %d bytes, within the existing budgets.' % (len(add), size))}]
+               'west-map/dist and served at west-map/; %d files, %d bytes.' % (len(add), size))}]
 indent = 2 if raw.startswith('{\n  "') else None
 open(pp, 'w', encoding='utf-8').write(json.dumps(p, indent=indent, ensure_ascii=False) + ('\n' if raw.endswith('\n') else ''))
 print('added', len(add), 'paths,', size, 'bytes; total paths', len(p['paths']))
