@@ -76,7 +76,8 @@ assert.equal(realPolicy.performance_budgets.max_single_file_bytes, 42000000, 'th
 // 450,000,000 -> 500,000,000 (measured 13,275,026 and 454,064,931 bytes before finalization).
 assert.equal(realPolicy.performance_budgets.max_standalone_bytes, 22000000, 'the main standalone budget (raised 2026-10-23 from 5,000,000, 2026-11-10 from 8,000,000 and 11,000,000, 2026-11-12 from 13,000,000 and 15,000,000)');
 assert.equal(realPolicy.performance_budgets.max_files, 6700, 'the file-count budget (raised 2026-10-23 from 3,200, 2026-11-10 from 4,000 and 4,500, 2026-11-12 from 5,000)');
-assert.equal(realPolicy.performance_budgets.max_total_bytes, 585000000, 'the byte budget (raised 2026-11-10 from 400,000,000, 2026-11-12 from 450,000,000 and 500,000,000)');
+// 2026-12-07 West map (owner words “clifford number has its OWN … repo and page”): max_total_bytes 585,000,000 -> 690,000,000 (measured 627,690,888 bytes before finalization).
+assert.equal(realPolicy.performance_budgets.max_total_bytes, 690000000, 'the byte budget (raised 2026-11-10 from 400,000,000, 2026-11-12 from 450,000,000 and 500,000,000, 2026-12-07 from 585,000,000)');
 assert.throws(() => validatePublicationPolicy({ ...base, performance_budgets: { ...base.performance_budgets, max_path_bytes: { 'nope.html': 1 } } }), /unlisted path/u);
 // The forbidden-text scan covers every file within the single-file budget (2026-11-10 follow-up): the limit
 // is the policy's max_single_file_bytes, not a separate 16 MiB constant, so the explorer standalone, now
