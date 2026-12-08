@@ -127,6 +127,8 @@ base = dict(
               uk_trade=sum(1 for r in recs if r.get('trade')), uk_people=sum(len(r.get('people', [])) for r in recs if r['cur'] == 'GBP'),
               uk_officers=sum(len(r.get('officers', [])) for r in recs), uk_with_officers=sum(1 for r in recs if r.get('officers')),
               with_programs=sum(1 for r in recs if r.get('programs')), people=sum(len(r.get('people', [])) for r in recs),
+              # every named person once per company: an owner who is also a director, or a director who is also secretary, counts once
+              named=sum(len({str(p[0]).upper().strip() for p in r.get('people', [])} | {str(o[0]).upper().strip() for o in r.get('officers', [])}) for r in recs),
               makers=sum(1 for r in recs if 'maker' in r.get('flags', [])), sources=sorted({r['src'] for r in recs})))
 
 if DIST.exists(): shutil.rmtree(DIST)
