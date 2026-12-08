@@ -16,6 +16,7 @@ $PY build_us.py --map-data $O/data/research/us-industrial-map \
    --geocoding $O/data/research/us-industrial-geocoding/all-procurement --out work
 $PY -I build_uk.py              # needs the UK inputs below
 python3 -I fetch_postcodes.py   # UK postcodes -> coordinates (postcodes.io), only new ones
+python3 -I pull_uk_officers.py  # current directors and officers from Companies House, only companies not yet read (~1 h as two --shard streams)
 $PY -I pull_subawards.py        # Pentagon subcontract reports for the chokepoint weapons (USAspending, cached in raw/subawards/)
 $PY -I build_chain.py           # chain_spec.json + contracts + subcontracts -> work/chain.js (Chokepoints view)
 $PY -I assemble.py              # work/*_companies.jsonl -> dist/
@@ -65,6 +66,9 @@ looked up one at a time).
   `work/drop_ids.json`). Payee and supplier names are matched to company numbers by current name, earlier name,
   then name without its British legal form; a foreign form (INC, GMBH, AB) is never matched to a British namesake.
   Writes `work/uk_build.json` with match counts and the largest names it could not match.
+- `pull_uk_officers.py` — reads each UK company's public officers page on Companies House (pages kept in
+  `raw/officers/`) and writes `work/uk_officers.json`: the directors, secretaries and LLP members in office, with
+  the date each was appointed. Resigned officers are left out.
 - `assemble.py` — merges every `work/*_companies.jsonl`, builds groups and weapon programs, writes the site.
   A UK company the MOD pays is placed at the supplier site it is paid most, not at its registered office.
 - `chain_spec.json` — the Chokepoints chains: for the missiles and rounds the US and UK fire most, every step from
